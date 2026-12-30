@@ -1,0 +1,167 @@
+/* PC moon theme. Keep the panel palette local so the playable chart and
+   the record transition never inherit a different set of paint values. */
+html[data-theme=moon]:root body:not([data-page=results]) {
+  --moon-night:#1c202e;
+  --moon-panel:#293147;
+  --moon-raised:#36415b;
+  --moon-edge:#495675;
+  --moon-tint:#405274;
+  --moon-blue:#b7d3f5;
+  --moon-gold:#ffe0a8;
+  --moon-white:#f4f7ff;
+  --moon-muted:#bdcbe2;
+  --moon-base:#6987ab;
+  --moon-shadow:0 4px 0 #070b1580,0 16px 42px #04081445;
+
+  :is(#settings,#guide,#online,.cloudNav,.orbitAlert,#mixPanel,#prompt) {
+    color-scheme:dark;
+    --ink:var(--moon-white);
+    --pink:var(--moon-blue);
+    --theme-strong:var(--moon-blue);
+    --soft:var(--moon-tint);
+    --tone-paper:var(--moon-raised);
+    --tone-grey:var(--moon-panel);
+    --tone-light:var(--moon-edge);
+    --tone-lip:var(--moon-base);
+    color:var(--moon-white);
+  }
+
+  /* The demo canvases use charcoal tap notes and targets on transparency.
+     Reverse luminance here only, retaining the drag/hold colour cues. */
+  #settings #meter, #guide .lesson canvas { filter:invert(.92) hue-rotate(180deg) brightness(1.16) }
+  #settings .demo {
+    background:radial-gradient(ellipse at 50% 70%,#394966,transparent 65%),var(--moon-panel);
+    border-color:var(--moon-edge);
+    box-shadow:0 8px 0 #05091459;
+  }
+  #try, #guide p, #guide .lesson span { color:var(--moon-muted) }
+  #fields .row { border-color:#b7d3f521 }
+  #fields .row output { color:var(--moon-blue) }
+  #fields .row input {
+    background:linear-gradient(to right,var(--moon-blue) var(--pct),var(--moon-edge) var(--pct));
+  }
+  #fields .row input::-webkit-slider-thumb {
+    background:var(--moon-white);border-color:var(--moon-panel);box-shadow:0 0 0 3px var(--moon-blue)
+  }
+  #fields .choiceBar button, #orbitSort button, #hostChoices button { color:var(--moon-muted) }
+  #fields .choiceBar button:hover, #orbitSort button:hover, #hostChoices button:hover {
+    color:var(--moon-white);background:var(--moon-raised)
+  }
+  #fields .row button[aria-pressed=true],
+  #orbitSort button[aria-pressed=true], #hostChoices :is(#usePublic,#useComputer)[aria-pressed=true] {
+    background:var(--moon-tint);color:var(--moon-blue);
+    box-shadow:inset 0 0 0 1px #b7d3f540,0 2px 4px #070b154d;
+  }
+  #checkUpdates { color:var(--moon-muted) }
+  #checkUpdates.hasRelease { color:var(--moon-gold);background:#403421 }
+  #prefs.hasRelease::after { background:var(--moon-gold);border-color:var(--moon-panel) }
+  #toLibrary {
+    --tone:var(--moon-blue);
+    --tail:linear-gradient(95deg,#81aff0,var(--moon-blue) 50%,#c7dfff);
+    color:var(--moon-night)
+  }
+  #toLibrary .glint { box-shadow:0 var(--shadow) 0 var(--moon-base) }
+  #toLibrary .head { background:var(--moon-raised);color:var(--moon-white);box-shadow:0 0 0 4px var(--moon-night) }
+  #toLibrary .head::before { color:var(--moon-blue) }
+  #toLibrary:focus-visible .head { box-shadow:0 0 0 5px var(--moon-night),0 0 0 14px var(--moon-gold) }
+
+  /* Expanded queue, including the editor and transport. */
+  #mixShell { background:var(--moon-panel);border-color:var(--moon-edge);box-shadow:var(--moon-shadow) }
+  #mixEditor { border-color:var(--moon-edge) }
+  #mixPanel #pauseTrack {
+    background:var(--moon-blue);color:var(--moon-night);
+    box-shadow:0 0 0 4px var(--moon-panel),0 0 0 6px var(--moon-base)
+  }
+  #mixPanel .mixTitleButton img { background:var(--moon-raised);border-color:var(--moon-edge) }
+  #mixPanel .mixTitleButton i, #mixPanel .mixRow :is(.mixToggle,.mixUp,.mixDown) { color:var(--moon-muted) }
+  #mixPanel .mixRow.isCurrent { background:linear-gradient(90deg,var(--moon-tint),var(--moon-raised)) }
+  #mixPanel :is(.isCurrent,.mixRow:hover) .mixTitleButton i { color:var(--moon-blue) }
+  #mixPanel .mixToggle { background:var(--moon-edge) }
+  #mixPanel .mixRow .mixToggle[aria-pressed=true] { color:var(--moon-night);background:var(--moon-blue) }
+  #mixPanel .mixRow .mixToggle[aria-pressed=true]:enabled:hover { background:#cee3ff;color:var(--moon-night) }
+
+  /* Library browser and details. The navigation and alert are siblings of
+     the main panel, so each gets its own inherited palette above. */
+  .cloudNav button, .cloudRound, #orbitList, #changeServer {
+    background:var(--moon-panel);color:var(--moon-white);
+    box-shadow:0 4px 0 #070b1580,inset 0 0 0 2px var(--moon-edge)
+  }
+  #cloudHost:hover, .cloudRound:enabled:hover, #orbitList:hover, #changeServer:hover {
+    background:var(--moon-raised);color:var(--moon-blue)
+  }
+  #shareChart, .cloudPrimary, #orbitDownload.updateChart {
+    background:var(--moon-blue);color:var(--moon-night);box-shadow:0 5px 0 var(--moon-base)
+  }
+  #shareChart svg, .cloudPrimary :is(svg,i), #orbitDownload .revisionLabel svg { color:#193861 }
+  #shareChart:enabled:hover, .cloudPrimary:enabled:hover,
+  &:not(.reduce) #orbitDownload:enabled:is(:hover,:focus-visible) {
+    background:#c2dcff;color:var(--moon-night);box-shadow:0 6px 0 var(--moon-base),0 12px 24px #07102055
+  }
+  #orbitBar label, #pickChart, #serverURL, #chartText, #postLevel {
+    color:var(--moon-white);background:var(--moon-panel);border-color:var(--moon-edge);box-shadow:none
+  }
+  #serverURL[readonly] { color:var(--moon-muted);background:#252e43 }
+  #online :is(input,textarea)::placeholder { color:#96a8c5 }
+  #pickChart:hover, #applyLevel:hover { background:var(--moon-raised) }
+  #formHelp, #hostNote, #cloudConnecting, #cloudBlank p, #chartMeter, #publishRight,
+  .orbitInfo, #orbitArtist, #orbitAuthor, #orbitBest, #orbitPeople, #orbitSize,
+  #orbitDesc, #orbitCancel, #issueBack, .orbitAlert p { color:var(--moon-muted) }
+  #orbitBest b { color:var(--moon-white) }
+  #orbitCancel:hover, #issueBack:hover { color:var(--moon-white);background:var(--moon-raised) }
+  #orbitError { color:#ffacb7 }
+  .orbitCard {
+    background:var(--moon-panel);border-color:#394862;box-shadow:0 5px #070b1580
+  }
+  .orbitCard:is(:hover,:focus-visible) { background:var(--moon-raised);border-color:var(--moon-blue) }
+  .orbitPic::after, #orbitArt::before {
+    background:radial-gradient(closest-side,var(--moon-blue) 17%,var(--moon-panel) 18% 24%,var(--moon-edge) 25% 31%,var(--moon-raised) 32%)
+  }
+  .orbitPic img, #orbitArt img { background-color:var(--moon-raised) }
+  .orbitSaved { background:#93e1d1;color:#12352e;border-color:var(--moon-panel) }
+  .orbitRevision { background:var(--moon-tint);border-color:var(--moon-panel);box-shadow:0 3px var(--moon-base) }
+  #online .orbitRevision svg { color:var(--moon-blue) }
+  #orbitArt { border-color:var(--moon-raised);box-shadow:0 9px var(--moon-edge),0 24px 42px #10162966 }
+  .orbitGlow {
+    background:radial-gradient(ellipse 37% 61% at 51% 56%,#35558480,transparent 95%),
+      radial-gradient(ellipse 22% 35% at 74% 65%,#ffe0a812,transparent 94%)
+  }
+  .starLine { color:#435271 }
+  .starLine .starLine, .orbitStats b, .orbitStats b svg { color:var(--moon-gold) }
+  .cloudArt g circle[fill="#252530"] { fill:#374564 }
+  .cloudArt path[fill="#fff"] { fill:var(--moon-raised);stroke:#7494c0 }
+  .cloudArt circle[stroke="#fff"] { stroke:var(--moon-blue) }
+  .cloudArt path[stroke="#ff98ab"] { stroke:#ffb4aa }
+
+  /* Network errors and native prompts, including reset, update and exit. */
+  .orbitAlert, #prompt::backdrop { background:#101629a8 }
+  .orbitAlert>div, #prompt {
+    background:radial-gradient(ellipse 64% 50% at 50% 0,#3c4f6e,transparent),var(--moon-panel);
+    border-color:var(--moon-edge);box-shadow:inset 0 0 0 1px #b7d3f51a,var(--moon-shadow)
+  }
+  .sadPlanet { background:var(--moon-night);box-shadow:0 0 0 4px var(--moon-panel),0 0 0 8px var(--moon-blue) }
+  .sadPlanet i::after { background:var(--moon-gold) }
+  #prompt p { color:var(--moon-muted) }
+  #prompt #no { color:var(--moon-white);background:var(--moon-raised);--lip:#0b1221 }
+  #prompt #no:hover { color:var(--moon-blue);background:var(--moon-tint);--lip:var(--moon-edge) }
+  #prompt #yes { color:var(--moon-night);background:var(--moon-blue);--lip:var(--moon-base) }
+  #prompt #yes:hover { background:#c2dcff;--lip:#739bd0 }
+  #prompt .nightBody circle[fill=currentColor] { fill:var(--moon-night) }
+  #prompt .nightBody circle[stroke=currentColor] { stroke:var(--moon-blue) }
+  #prompt #bedtime stop:first-child { stop-color:#688bd1 }
+  #prompt .nightBody [stroke="#ffc7d4"] { stroke:var(--moon-base) }
+  #prompt .sleepTwinkle { stroke:var(--moon-panel);fill:var(--moon-gold) }
+  #prompt .orbitBits circle[fill="#ffabc0"] { fill:var(--moon-blue) }
+}
+
+/* Voting is mounted on the light results sheet. Only tint the rating
+   control there, using the deeper blue for small text on a pale surface. */
+html[data-theme=moon] #novaVote {
+  color:#455879;
+  & .voteValue { color:#526585 }
+  &.rated .voteValue { color:#325588 }
+  & .voteStars:focus-visible:not(.pointing) { outline-color:#476da6 }
+  & svg { fill:#e4edfc;stroke:#6f8cbb }
+  & path+path { fill:#ffe0a8;stroke:#a86820 }
+  & i { background:#ffc457 }
+  & i+i { background:#7eacec }
+}

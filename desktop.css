@@ -1,0 +1,134 @@
+/* Desktop uses the same lettering and HUD proportions as landscape phones.
+   The canvas, world coordinates, pointer timing and resolution stay independent. */
+#hud{bottom:auto;height:7.6rem}
+#hud #pause{top:.26rem;left:1rem;width:5rem;height:5rem}
+#hud #pause svg{width:3.58rem}
+#hud #mode{left:6.55rem;font-size:1.48rem;top:calc(2.76rem - .625em)}
+#hud #score{font-size:2.96rem;top:calc(2.76rem - .625em)}
+#hud #combo{top:1.13rem}
+#hud #combo strong{font-size:3.96rem}
+#hud #combo span{font-size:1.16rem;letter-spacing:.17em;margin-top:.14rem}
+#stage #verdict[data-judgment]{top:7.24rem}
+#stage #judgeMark{width:15.1rem}
+#hud .meter{height:.27rem}
+#overlay .buttons button,#overlay .heading,#overlay #artist{font-size:1.6rem}
+#overlay .track,#count #tip{font-size:1.4rem}
+#overlay .buttons button:not(#resume) svg,#overlay.single #resume svg{width:6.3rem;height:6.3rem}
+#overlay:not(.single) #resume svg{width:8.1rem;height:8.1rem}
+#overlay #resume::before,#overlay #resume::after{height:9.18rem}
+
+/* 1440 x 810 design coordinates. Keep the title artwork and chart area intact. */
+header{top:29px;left:60px;right:60px}
+#brand{gap:16px}
+#brand .roundType svg{width:110px}
+#brand .brandName svg{width:134px}
+#back{width:68px;height:68px}
+#tools .round,.barTools .round{width:64px;height:64px}
+#tools svg,.barTools svg,#sort svg{width:30px;height:30px}
+#libraryNav button{font-size:23px}
+#libraryNav .subIcon{width:54px;height:54px}
+footer{bottom:25px;height:55px;font-size:22px}
+#now{height:56px;gap:18px}
+#now>i{width:44px;height:44px}
+#now>i svg{width:23px;height:23px}
+#mixPanel{width:488px}
+#mixPanel .mixTransport button{width:58px;height:58px}
+#mixPanel #pauseTrack{width:66px;height:66px}
+#mixPanel .mixTransport svg{width:29px;height:29px}
+#mixPanel .mixTitleButton{font-size:19px}
+#mixPanel .mixRow{height:53px}
+
+#library{inset:126px 65px 48px 67px;gap:44px}
+#bar{padding-bottom:14px}
+#bar small{font-size:23px}
+#searchBox{height:58px}
+#searchBox span{width:27px;height:27px}
+#search{width:219px;font-size:21px}
+#sortMenu{top:75px;width:205px}
+#sortMenu button{font-size:22px;height:56px}
+#list .song{height:91px;font-size:25px}
+#list .song img{width:69px;height:69px}
+#list .song[aria-selected=true]:before{width:74px;height:74px}
+#list .song[aria-selected=false]:before{width:79px;height:79px}
+#list .song small,#list .song .rowBest{font-size:20px}
+#list .song .meta strong{font-size:27px}
+#songScroll{top:84px;height:calc(100% - 92px)}
+#album #name{font-size:39px}
+#album #artist{font-size:24px}
+#album #credits,#album #best{font-size:20px}
+#album #best b{font-size:22px}
+#album #sample{width:60px;height:60px}
+#album #sample svg{width:29px;height:29px}
+#album #go,#album #go .head{width:94px;height:94px}
+#album #auto{width:66px;height:66px;left:calc(50% + 99px)}
+#album #auto svg{width:34px;height:34px}
+
+/* PC keeps nine rows, including rendering resolution and window mode. */
+#settings{inset:111px 102px 38px;gap:75px}
+#fields{margin:8px 0 12px}
+#fields .row{height:59px;font-size:24px;gap:16px}
+#fields .row>span{width:134px}
+#fields .row output{width:114px}
+#fields .choiceBar{border-radius:28px}
+#fields .choiceBar button{height:42px;font-size:20px;padding:0 9px}
+#try,#guide p,#reset{font-size:22px}
+#guide .lesson span{font-size:21px}
+#guide .lesson b{font-size:27px}
+#results #finalArtist{font-size:25px}
+#results #finalMeta,#results #personal{font-size:20px}
+#results #status{font-size:34px}
+#results #stats span{font-size:19px}
+#results #stats b{font-size:45px}
+#results #again{font-size:28px}
+#results #return{font-size:25px}
+#results #return span{width:55px;height:55px}
+#results #return svg{width:29px;height:29px}
+
+/* Independent lid and basket. Keep the hit target stable on rapid hover. */
+#album #removeCopy svg,#prompt.removing #yes svg{overflow:visible;animation:none}
+#album #removeCopy:hover::after{content:'';position:absolute;inset:-5px;border-radius:50%}
+#album #removeCopy .binLid,#prompt.removing #yes .binLid{transform-origin:4px 6px;transition:transform .26s var(--pop)}
+#album #removeCopy{transition:transform .25s var(--pop),box-shadow .22s,color .18s,background .22s}
+body:not(.reduce) #album #removeCopy:is(:hover,:focus-visible){
+ transform:translateY(-3px);box-shadow:inset 0 0 0 2px #ff8ca452,0 5px 0 #f6b2c3
+}
+body:not(.reduce) #album #removeCopy:is(:hover,:focus-visible) svg{transform:translateY(1px) rotate(-5deg)}
+body:not(.reduce) #prompt.removing #yes:enabled:is(:hover,:focus-visible) .binLid,
+body:not(.reduce) #album #removeCopy:is(:hover,:focus-visible) .binLid{transform:translateY(-1.1px) rotate(-20deg)}
+body:not(.reduce) #album #removeCopy:is(:active,.pressed){
+ transform:translateY(2px) scale(.96)!important;transition-duration:.08s;box-shadow:inset 0 0 0 2px #ff8ca452,0 1px 0 #f6b2c3
+}
+body:not(.reduce) #prompt.removing #yes:enabled:is(:active,.pressed) .binLid,
+body:not(.reduce) #album #removeCopy:is(:active,.pressed) .binLid{transform:none;transition-duration:.08s}
+body.reduce #album #removeCopy,body.reduce #album #removeCopy svg{transform:none!important}
+
+/* Fixed hit areas keep the pointer over a hopping glyph. */
+@media (any-hover:hover) and (any-pointer:fine) and (prefers-reduced-motion:no-preference){
+ body:not(.reduce) #results #finalRank{pointer-events:auto}
+ #finalRank>i,#finalRank::before,#finalRank::after,#stats>div>*,.report svg{pointer-events:none}
+ #results .report>*,#results #score,#results #stats>div>*{
+  transition:translate .32s var(--ease),scale .32s var(--ease)
+ }
+ body:not(.reduce) #results .report>*:hover{translate:0 -3px;scale:1.035;transition-timing-function:var(--pop)}
+ #results .report svg{transform-origin:50% 80%;transition:rotate .35s var(--ease),scale .32s var(--ease)}
+ body:not(.reduce) #results .report>*:hover svg{rotate:-11deg;scale:1.14;transition-timing-function:var(--pop)}
+ #results #stats>div b{transform-origin:24% 70%}
+ body:not(.reduce) #results #stats>div:hover span{translate:0 -5px;transition-timing-function:var(--pop)}
+ body:not(.reduce) #results #stats>div:hover b{translate:0 -2px;scale:1.13;transition-timing-function:var(--pop)}
+ body:not(.reduce) #results #stats>div:hover span:before{animation:statTwirl .54s ease-out}
+ body:not(.reduce) #results #score:hover{scale:1.027;transition-timing-function:var(--pop)}
+ #results #distribution{position:relative;transition:scale .28s var(--pop)}
+ body:not(.reduce) #results #distribution:hover{scale:1 1.36}
+ body:not(.reduce) #results #distribution:hover:after{
+  content:'';position:absolute;inset:0 auto 0 0;width:25%;background:linear-gradient(90deg,transparent,#ffffffe0,transparent);
+  animation:barLight .6s ease-in-out both
+ }
+ @supports (-webkit-background-clip:text){
+  #results[data-tier=clear] #score{
+   background:linear-gradient(90deg,transparent,#b491dc,transparent) -43% 0/16% 100% no-repeat,#292942;
+   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent
+  }
+ }
+}
+@keyframes statTwirl{0%{scale:1}42%{scale:1.46}100%{scale:1;transform:rotate(180deg)}}
+@keyframes barLight{from{transform:translateX(-110%)}to{transform:translateX(410%)}}

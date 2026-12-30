@@ -1,0 +1,49 @@
+#now{position:relative;z-index:1;border-radius:24px;transform:none!important}
+#now>i{position:relative;flex:none;width:34px;height:34px;margin-left:-4px;color:var(--ink);border-radius:50%;transition:scale .26s var(--pop),color .2s}
+#now>i:before{content:"";position:absolute;inset:0;border-radius:50%;background:#fffdfe;border:1px solid #29253812;box-shadow:0 3px 0 #3020350b,0 4px 13px #2e203210}
+#now>i svg{position:relative;width:18px;height:18px;stroke-width:2.55;transform:rotate(180deg);transition:opacity .12s,transform .26s var(--pop)}
+#now:hover>i{color:#ea5379;scale:1.08}
+#now:active>i{scale:.94}
+#now[aria-expanded=true]>i svg,#now.folding>i svg{opacity:0;transform:translateY(-6px) rotate(180deg) scale(.55);transition:opacity .08s,transform .13s ease-out}
+#now[aria-expanded=true]>i:before,#now.folding>i:before{opacity:0}
+#homeCopy.queueOpen #logo{transform:var(--queue-title)}
+#homeCopy.queueOpen #homeNav{transform:var(--queue-button)}
+#mixPanel{position:absolute;left:-11px;bottom:calc(100% + 16px);width:562px;padding:11px 15px;isolation:isolate;color:var(--ink)}
+#mixShell{position:absolute;z-index:-1;pointer-events:none;top:50%;left:50%;width:100%;height:100%;transform:translate(-50%,-50%);transform-origin:50% 100%;border:1px solid #29253812;border-radius:42px;background:#fffdfe;box-shadow:0 4px 0 #30203508,0 14px 46px #2e203219}
+#mixPanel:has(#mixEditor:not([hidden])) #mixShell{border-radius:30px}
+#mixPanel button{border-radius:50%}
+#mixPanel svg{width:24px;height:24px}
+#mixPanel button:disabled{opacity:.3;cursor:default;transform:none}
+.mixTransport,.mixTitle,.mixRow{display:flex;align-items:center}
+.mixTransport{justify-content:space-around}
+.mixTransport button{width:48px;height:48px;transition:transform .3s var(--pop),color .2s,background-color .2s}
+.mixTransport button:hover,.mixRow button:not(.mixTitleButton):enabled:hover,#foldMix:hover{color:#e94b72;background:#ffe8ef;transform:scale(1.08)}
+#mixPanel #pauseTrack{width:58px;height:58px;background:var(--ink);color:white;box-shadow:0 0 0 4px white,0 0 0 6px #ff94ad}
+#pauseTrack:hover{transform:scale(1.075) rotate(-4deg)}
+#prevTrack svg,.mixUp svg{transform:rotate(180deg)}
+#editQueue[aria-expanded=true],#loopOne[aria-pressed=true]{background:#ffe2ea;color:#e6456e}
+#mixEditor{padding:6px 2px 10px;margin-bottom:10px;border-bottom:1px solid #f0e9ec}
+.mixTitle{padding:0 3px 9px 8px;gap:10px;font-size:19px}
+.mixTitle small{color:#a07a88;font-size:14px;font-variant-numeric:tabular-nums}
+#mixPanel #allTracks{margin-left:auto;width:auto;gap:6px;padding:7px 12px;border-radius:17px;background:#fff0f4;color:#b43c59;font-size:14px}
+#allTracks i,#mixPanel #allTracks svg{width:15px;height:15px}
+#mixPanel #allTracks:hover{color:#cb3058;background:#ffe2ea}
+#foldMix{width:30px;height:30px}
+.mixViewport{position:relative}
+#mixRows{overflow:hidden auto;overscroll-behavior:contain;max-height:265px;scrollbar-width:none}
+#mixRows.long{padding-right:23px}
+#mixScroll{top:5px;height:calc(100% - 10px);--thumb:35px}
+.mixRow{height:47px;gap:3px;padding:0 7px;border-radius:24px}
+.mixRow.isCurrent{background:linear-gradient(90deg,#ffdee6,#fff4f7)}
+.mixRow.excluded .mixTitleButton{opacity:.53}
+#mixPanel .mixTitleButton{flex:1;justify-content:flex-start;gap:11px;min-width:0;border-radius:22px;font-size:16px;font-weight:650}
+#mixPanel .mixTitleButton:hover{transform:translateX(2px);color:#da3c6c}
+.mixTitleButton img{flex:none;width:35px;height:35px;border-radius:50%;object-fit:cover;background:white;border:2px solid white;box-shadow:0 1px 5px #27233420}
+.mixTitleButton i{margin-left:auto;flex:none;width:30px;height:30px;color:#b5adba}
+.isCurrent .mixTitleButton i,.mixTitleButton:hover i{color:#ed5b81}
+.mixTitleButton span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mixRow :is(.mixToggle,.mixUp,.mixDown){width:30px;height:30px;color:#716c7c}
+#mixPanel .mixRow svg{width:18px;height:18px;stroke-width:2.5}
+.mixToggle{background:#efedf1;margin-left:5px}
+.mixToggle[aria-pressed=true]{background:#ff829e;color:white}
+#mixPanel .mixToggle[aria-pressed=true]:disabled{opacity:.8}

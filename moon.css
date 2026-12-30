@@ -1,0 +1,140 @@
+/* Moonlit PC menus. The chart, pause overlay and results keep their own palette. */
+html[data-theme=moon]:root{
+ --nova-letter:#b1cff7;--select:#b1cff7;--wash:#22324d;--accent-text:#b7d3f5;
+ --lib-ink:#f4f7ff;--lib-muted:#bdcbe2;--lib-deep:#aad5ff;--lib-rim:#b1cff7;
+ --lib-light:#354767;--lib-bloom:#1c2545;--lib-play:#aacfff;
+ body:not([data-page=results]):not(.game){
+  --ink:#f4f7ff;--soft:#333c53;--tone-text:#bdcbe2;--tone-paper:#242d44;--tone-lip:#466188;
+  --tone-grey:#303a50;--mute:#9bacca;
+  color:var(--ink);
+  #sky{background:#1c202e}
+  #sky::before{background:radial-gradient(ellipse 55% 97% at 15% 44%,#303950 0%,#232a3d 57%,transparent),#1c202e}
+  #sky::after{background:radial-gradient(ellipse 33% 45% at 19% 41%,#568bfb33,transparent)}
+  &:not([data-page=home]) #brand{--ink:#f4f7ff;color:var(--ink)}
+  #back{color:#c4ddff}
+  #back svg>circle[fill=currentColor]{fill:#354967}
+  #back .brandRim{stroke:#b7d8ff}
+  #back:is(.pointing,:focus-visible) .brandRim{stroke:#ffe0a8}
+  .brandName{border-color:#354463}
+  #logo .theme-letter,.brandName>svg>path[fill]{fill:#ffe0a8}
+  #logo circle[stroke="#272734"]{stroke:#f8de9c}
+  #theme-switch,header .round,#library .round{
+   background:#303a50de;color:#e2efff;box-shadow:inset 0 0 0 1.5px #a1c8ff32,0 4px 0 #04091580
+  }
+  #theme-switch:hover,header .round:hover,#library .round:hover,#sort[aria-expanded=true]{color:white;background:#404e69}
+  #begin .ribbon{fill:#c2deff}
+  #begin .under{fill:#668bbc}
+  #begin .air{stroke:#6089c5}
+  #begin .roundType{color:#101e39}
+  #begin .star{fill:#284e79;color:#c2deff;stroke:#142742;stroke-linejoin:round;transform:rotate(0deg);
+   transition:transform var(--fold),fill .26s,color .26s,stroke-width .25s}
+  #begin .startPlay{fill:#12213c}
+  #begin.armed .star{fill:#ffe0a8;color:#142742;stroke-width:4.5;transform:translate(40px,-40px) rotate(-10deg) scale(.82)}
+  #begin :is(.halo,.haloSpin){stroke:#93c6ff}
+  #now{background:#262f45bb;box-shadow:inset 0 0 0 1px #99b7e52b}
+  #nowText{color:#c3d2e8;text-shadow:none}
+  #nowText b{color:#f5f8ff}
+  #now>i:before{background:#42516e;border-color:#749bca52;box-shadow:none}
+  #now:hover>i{color:#ffdf9e}
+  #eq i{background:#ffc978}
+  #toast{background:#263c59;color:#f3faff;box-shadow:0 6px 24px #0004}
+ }
+ /* The same SVG opens from the library and from retry. Nota inherits
+    currentColor, while the crescent's loadSpark animation reads --ink. */
+ body:not(.game) #curtain{
+  --pink:var(--nova-letter);
+  #loadingWord svg>g[stroke="#ff728e"]{stroke:var(--nova-letter)}
+  #loadingWord circle[fill="#ff708d"]{fill:var(--pink)}
+  #loadingWord .loadingOrbit{stroke:var(--pink)}
+  &:not(.ending){
+   color:var(--theme-ink);background:var(--theme-bg);
+   >span{color:#ccdbef}
+   .loadingGlint{--ink:var(--theme-gold);fill:var(--ink)}
+   #loadingHalo{background:#2c374f}
+   #loadingRim{background:var(--pink)}
+  }
+  /* The results handoff uses light paper across the page switch. */
+  &.ending{color:#252530;--nova-letter:#365c92}
+ }
+ body[data-page=library] :is(header,#library,#libraryNav){
+  --ink:var(--lib-ink);--pink:var(--lib-rim);--soft:#243855;--lib-hover:#303b54;
+  color:var(--ink)
+ }
+ #libraryNav #explore .subIcon{color:#aad5ff;background:#344965}
+ #libraryNav #bring .subIcon{color:#8ce2e2;background:#28494d}
+ #libraryNav #learn .subIcon{color:#ffe0a9;background:#504434}
+ #album .jacket{box-shadow:0 14px 34px -8px #020510aa,0 0 0 1px #c2ddff38}
+ #album #sample{background:#12213aeb;color:#fff}
+ #album #sample:hover{background:#344d75}
+ #album #best svg{color:#ffe0a8}
+ #library #go .head{color:#101d34;background:linear-gradient(135deg,#f2f7ff,#9dcbff);box-shadow:0 0 0 5px #252f47,0 0 24px #b1cff725}
+ #go .planet-glint{background:#ffe0a8}
+ #go.armed .planet-glint{transform:rotate(-18deg) scale(1.08)}
+ #searchBox,#searchBox:not(:focus-within){background:#293147;border:1px solid #394660;color:#d6e8ff}
+ #searchBox:focus-within{border-color:#89befe}
+ #search{color-scheme:dark;caret-color:#b7d3f5}
+ #library #sort.sorted:not(:hover,[aria-expanded=true]){color:#b2dbff;background:#3a4b69}
+ #bar #count{color:#a0cbff}
+ #sortMenu{color:#eaf3ff;background:#2b334a;box-shadow:0 8px 24px #05091288,0 0 0 1px #304363}
+ #sortMenu button:hover{background:#394662}
+ #sortMenu button[aria-checked=true]{color:#b8daff;background:#445677}
+ #sortMenu [data-i=bars]{color:#76e0e2}
+ #sortMenu [data-i=songTitle]{color:#a6d2ff}
+ #list .song img{border-color:#344967;box-shadow:0 2px 6px #0003}
+ #list .song[aria-selected=true]{
+  background:linear-gradient(106deg,#3c5274,#354665 57%,#2d3a54);
+  box-shadow:inset 0 0 0 1.5px #90bfff50,0 3px 0 #0309144d
+ }
+ #list .song[aria-selected=false]::after{background:#61718a}
+ #list .song[aria-selected=true]::after{background:#ffe0a8;box-shadow:0 0 0 3px #15223a,0 0 0 5px #ffe0a8}
+ #list .song[aria-selected=true] :is(small,.rowBest){color:#e2ecff}
+ #catalog .empty{color:#bdcbe2}
+ #songScroll{background:linear-gradient(#3b455f,#3b455f) center/4px 100% no-repeat}
+ #songScroll::-webkit-slider-thumb{background:#93b4dd}
+}
+/* The incoming theme's controls are live before the snow / moon dissolve finishes. */
+html.moon-edge[data-theme=moon] body[data-page=home]{
+ #brand,#logo{color:#223055}
+ #logo svg>g[stroke="#ff728e"],#back .brandRim{stroke:#4275d4}
+}
+html.moon-edge:not([data-theme=moon]) body[data-page=home]{
+ #brand,#logo{color:#eff6ff}
+ #back svg>circle[fill=currentColor]{fill:#354967}
+ #logo .theme-letter{fill:#ffe0a8}
+}
+/* The small player, arrow and meter move as one. The text crosses over
+   more quickly than the glass to maintain contrast at twilight. */
+html.moon-turn[data-theme] body[data-page=home]:not(.game){
+ #now{
+  --day-glass:#ffffffab;--day-ink:#222f54;--day-meter:#304f96;
+  border-radius:32px;
+  background-color:color-mix(in srgb,var(--day-glass),#262f45bb var(--night-mix));
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,transparent,#99b7e52b var(--night-mix)),
+   0 2px 10px color-mix(in srgb,#30203506,transparent var(--night-mix));
+  color:color-mix(in srgb,var(--day-ink),#f4f7ff var(--night-ink));
+  transition:none
+ }
+ #now #nowText{
+  color:color-mix(in srgb,var(--day-ink),#c3d2e8 var(--night-ink));
+  text-shadow:0 1px 3px color-mix(in srgb,#fff,transparent var(--night-ink));transition:none
+ }
+ #now #nowText b{color:color-mix(in srgb,var(--day-ink),#f5f8ff var(--night-ink));transition:none}
+ #now #eq i{background-color:color-mix(in srgb,var(--day-meter),#ffc978 var(--night-mix));transition:none}
+ #now>i{color:inherit;transition:scale .26s var(--pop)}
+ #now>i:before{
+  background-color:color-mix(in srgb,#fffdfe,#42516e var(--night-mix));
+  border-color:color-mix(in srgb,#29253812,#749bca52 var(--night-mix));
+  box-shadow:0 3px 0 color-mix(in srgb,#3020350b,transparent var(--night-mix)),
+   0 4px 13px color-mix(in srgb,#2e203210,transparent var(--night-mix))
+ }
+}
+html.moon-turn[data-theme=sky] body[data-page=home]:not(.game) #now{
+ --day-glass:transparent;--day-ink:#25252e;--day-meter:#ff708d;
+ box-shadow:inset 0 0 0 1px color-mix(in srgb,transparent,#99b7e52b var(--night-mix))
+}
+@media (prefers-reduced-motion:no-preference){
+ #mixShell{transition:background-color .85s ease,border-color .85s ease,box-shadow .85s ease}
+ html.moon-turn body[data-page=home] :is(#brand .roundType,#logo,#logo svg>g[stroke]){
+  transition-duration:.2s
+ }
+}

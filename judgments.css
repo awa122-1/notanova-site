@@ -1,0 +1,11 @@
+/* Keep the flash luminous on light backgrounds with a contour in its own hue. */
+[data-judgment="perfect"]{--accent:#ffcb2e;--judgeInk:#ffd33e;--edge:#df8a08;--depth:#cf7900}
+[data-judgment="good"]{--accent:#48e1c0;--judgeInk:#3ddbb7;--edge:#079a87;--depth:#05796f}
+[data-judgment="bad"]{--accent:#ad8aff;--judgeInk:#aa88ff;--edge:#7855d6;--depth:#5942a5}
+[data-judgment="miss"]{--accent:#ff6990;--judgeInk:#ff668a;--edge:#db325f;--depth:#ba2548}
+#stats [data-judgment] :is(span,b){
+ paint-order:stroke fill;-webkit-text-stroke:1.65px var(--edge);
+ text-shadow:0 1.6px var(--depth),0 3px 6px color-mix(in srgb,var(--accent) 19%,transparent)}
+#stats [data-judgment] b{letter-spacing:.026em;-webkit-text-stroke-width:2.35px;text-shadow:0 2px var(--depth)}
+#verdict[data-judgment]{-webkit-text-stroke:.18rem var(--edge);
+ text-shadow:0 .13rem var(--depth);filter:drop-shadow(0 0 .08rem #fff) drop-shadow(0 0 .06rem #fff)}

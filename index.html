@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="zh-CN" class="opening"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>诺·星球  |  NotaNova</title><link rel="stylesheet" href="skin.css"><link rel="stylesheet" href="launch.css"><link rel="stylesheet" href="medal.css"><link rel="stylesheet" href="encore.css"><link rel="stylesheet" href="finale.css"><link rel="stylesheet" href="judgments.css"><link rel="stylesheet" href="menu-cursor.css"><link rel="stylesheet" href="home-player.css">
+<link rel="stylesheet" href="exit-dialog.css"><script defer src="exit-dialog.js"></script><link rel="stylesheet" href="online.css"><link rel="stylesheet" href="vote.css"><link rel="stylesheet" href="update.css"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="theme-control.css">
+<link rel="stylesheet" href="moon.css"><link rel="stylesheet" href="moon-extras.css">
+<script src="moon-art.js"></script></head>
+<body>
+<div id="root">
+<div id="sky">
+ <svg id="citrusFizz" viewBox="0 0 1440 810" preserveAspectRatio="xMinYMax meet" aria-hidden="true">
+  <defs>
+   <linearGradient id="sodaWash" gradientUnits="userSpaceOnUse" x2="670">
+    <stop stop-color="#ffaf68" stop-opacity=".36"/>
+    <stop offset=".48" stop-color="#ffd5a1" stop-opacity=".25"/>
+    <stop offset=".94" stop-color="#fff6da" stop-opacity="0"/>
+   </linearGradient>
+   <g id="fizzBead" fill="none" stroke="currentColor" stroke-linecap="round">
+    <circle r="12" fill="white" fill-opacity=".55" stroke-opacity=".63" stroke-width="1.6"/>
+    <path d="M-7 -2Q-6 -6 -2 -7" stroke-width="2.3"/>
+   </g>
+  </defs>
+  <path d="M-4 638C206 670 298 861 700 702V820H-4Z" fill="url(#sodaWash)"/>
+  <path d="M-4 717C120 762 221 661 410 760S669 780 724 775V820H-4Z" fill="url(#sodaWash)" stroke="white" stroke-width="4"/>
+  <g class="fizzLift" color="#ffa45e">
+   <use href="#fizzBead" transform="translate(47 547) scale(1.32)"/>
+   <use href="#fizzBead" transform="translate(80 488) scale(.63)"/>
+   <circle cx="59" cy="511" r="3.2" fill="currentColor"/>
+   <circle cx="110" cy="584" r="5" fill="#ffcb8d"/>
+   <use href="#fizzBead" transform="translate(139 635) scale(.82)"/>
+  </g>
+  <g class="fizzLift" color="#62d9c4">
+   <use href="#fizzBead" transform="translate(67 290) scale(.68)"/>
+   <circle cx="91" cy="254" r="4" fill="currentColor"/>
+   <circle cx="59" cy="216" r="2.5" fill="currentColor"/>
+   <use href="#fizzBead" transform="translate(543 153) scale(1.04)"/>
+   <circle cx="566" cy="188" r="3.6" fill="currentColor"/>
+  </g>
+ </svg>
+ <!-- Scenery hugs the corner. The separate, centred layer follows the jacket on wide screens. -->
+ <svg id="albumDecor" aria-hidden="true" focusable="false">
+  <defs>
+   <path id="lpGlimmer" d="M0-13Q2-2 13 0Q2 2 0 13Q-2 2-13 0Q-2-2 0-13Z"/>
+   <linearGradient id="lpSunrise" x2=".8" y2=".65">
+    <stop stop-color="#ffb3cf"/><stop offset="1" stop-color="#fff0db"/>
+   </linearGradient>
+   <linearGradient id="lpOrbit" gradientUnits="userSpaceOnUse" x2="266">
+    <stop stop-color="#ffa6be" stop-opacity=".38"/><stop offset="1" stop-color="#ff91b3"/>
+   </linearGradient>
+   <linearGradient id="lpSea" gradientUnits="userSpaceOnUse" x1="30" y1="632" x2="73" y2="820">
+    <stop stop-color="#84e9db"/><stop offset=".55" stop-color="#78dbe9"/><stop offset="1" stop-color="#d9f5ff"/>
+   </linearGradient>
+   <linearGradient id="lpSwell" gradientUnits="userSpaceOnUse" x2="502">
+    <stop stop-color="#7ededd" stop-opacity=".65"/><stop offset=".55" stop-color="#95e5f8" stop-opacity=".55"/>
+    <stop offset="1" stop-color="#aceefe" stop-opacity="0"/>
+   </linearGradient>
+   <linearGradient id="lpSnowLight" gradientUnits="userSpaceOnUse" x2="511">
+    <stop offset=".39" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+   </linearGradient>
+   <path id="lpFish" d="M-8 0Q2-11 14 0Q2 11-8 0L-16 6Q-13 0-16-6Z"/>
+   <path id="lpGull" d="M-18-3Q-7-5 0 4Q4-6 18-7" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" fill="none"/>
+   <linearGradient id="lpMist" gradientUnits="userSpaceOnUse" x2="519">
+    <stop stop-color="#ffb3cd"/><stop offset=".58" stop-color="#ffcbdd"/><stop offset="1" stop-color="#fff1f3" stop-opacity="0"/>
+   </linearGradient>
+   <path id="lpPetal" d="M0 0C-6-4-10-13-3-19L0-16 3-19C10-13 6-4 0 0Z"/>
+   <g id="lpFlower">
+    <g fill="currentColor" stroke="#fff9fa" stroke-width=".8" stroke-linejoin="round">
+     <use href="#lpPetal"/><use href="#lpPetal" transform="rotate(72)"/><use href="#lpPetal" transform="rotate(144)"/>
+     <use href="#lpPetal" transform="rotate(216)"/><use href="#lpPetal" transform="rotate(288)"/>
+    </g>
+    <path d="M0-7V0L7-2M-7-2 0 0 4 6M0 0-4 6" stroke="#ff9e96" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+    <circle r="2.8" fill="#ffbe5e"/>
+   </g>
+   <linearGradient id="lpDrift" gradientUnits="userSpaceOnUse" x2="532">
+    <stop stop-color="#91baf4"/><stop offset=".58" stop-color="#ace4ff"/>
+    <stop offset="1" stop-color="#cdeaff" stop-opacity="0"/>
+   </linearGradient>
+   <g id="lpFir" stroke-linejoin="round" stroke-width="2.3">
+    <path fill="currentColor" stroke="currentColor" d="M-3 1V-15H-24L-11-36H-19L-7-56H-13L0-82 13-56H7L19-36H11L24-15H3V1Z"/>
+    <path fill="#fafdff" stroke="#fafdff" d="M-12-58 0-82 12-58 0-68ZM-18-38-8-54 0-59 8-54 18-38 0-51ZM-22-18-12-35 0-40 12-35 22-18 0-33Z"/>
+   </g>
+   <path id="lpIceArm" d="M0-13V0M-4-10 0-6 4-10"/>
+   <g id="lpCrystal" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.9">
+    <use href="#lpIceArm"/><use href="#lpIceArm" transform="rotate(60)"/><use href="#lpIceArm" transform="rotate(120)"/>
+    <use href="#lpIceArm" transform="rotate(180)"/><use href="#lpIceArm" transform="rotate(240)"/><use href="#lpIceArm" transform="rotate(300)"/>
+   </g>
+  </defs>
+  <svg viewBox="0 0 1440 810" preserveAspectRatio="xMinYMax meet">
+   <g data-scene="moon">
+    <defs>
+     <linearGradient id="pond" gradientUnits="userSpaceOnUse" x2="540">
+      <stop stop-color="#4b6085"/><stop offset="1" stop-color="#4b6085" stop-opacity="0"/>
+     </linearGradient>
+    </defs>
+    <path fill="url(#pond)" opacity=".78" d="M-8 688Q27 666 95 695T207 727L306 755 571 808V828H-8Z"/>
+    <path fill="#222a40" d="M-8 708Q36 697 108 726T272 760L395 814H-8Z"/>
+    <path fill="url(#pond)" d="M-8 747H247L557 809V825H-8Z"/>
+    <path d="M-5 748H197M214 748H233M48 780H84M105 794H131M144 779H215M256 788H282M34 765H68" stroke="#80acde" stroke-linecap="round" stroke-width="2" opacity=".44"/>
+    <g class="lpBreathe">
+     <path fill="#cce5ff" d="M87 751 117 759 146 751 130 767H101Z"/>
+     <path fill="#fff0c6" d="M105 756 117 740 130 755 116 759Z"/>
+     <path fill="#8bb4ea" d="M117 759 146 751 130 767Z"/>
+     <use href="#lpGlimmer" transform="translate(117 729) scale(.52)" fill="#ffdc96"/>
+    </g>
+    <g class="lpWink">
+     <use href="#lpGlimmer" transform="translate(70 537) scale(.81)" fill="#ffdc96"/>
+     <use href="#lpGlimmer" transform="translate(124 621) scale(.41)" fill="#e2f6ff"/>
+    </g>
+    <circle cx="46" cy="578" r="2.6" fill="#9acaff"/>
+    <circle cx="114" cy="502" r="2" fill="#d5efff"/>
+   </g>
+   <g data-scene="sky">
+    <g fill="none" stroke-linecap="round" transform="scale(.87 1)">
+     <path d="M-9 722C288 610 453 646 48 823" stroke="#ffb1c6" stroke-width="3" stroke-dasharray=".2 10" opacity=".7" class="lpOrbitDots"/>
+     <path d="M-9 736C273 630 410 653 6 823" stroke="#ffcee0" stroke-width="3"/>
+    </g>
+    <path d="M-8 653Q224 660 348 831H-8Z" fill="url(#lpSunrise)" stroke="#fff" stroke-width="6"/>
+    <path d="M-4 669Q108 671 182 719" stroke="white" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="37 9 5 8 70 120" opacity=".85"/>
+    <path d="M-7 806C123 760 253 706 257 684C272 715 96 788-7 831Z" fill="url(#lpOrbit)" transform="scale(.87 1)"/>
+    <g class="lpPulse">
+     <circle cx="142" cy="741" r="15" fill="#fff"/><circle cx="142" cy="741" r="12" fill="#7ee1cf"/>
+     <circle cx="142" cy="741" r="8.5" fill="none" stroke="white" stroke-width="1.5" stroke-dasharray="22 4" transform="rotate(-26 142 741)"/>
+    </g>
+    <use href="#lpGlimmer" transform="translate(50 714) scale(1.16)" fill="#fff"/>
+    <use href="#lpGlimmer" transform="translate(212 784) scale(.66)" fill="#fff"/>
+    <g class="lpWink">
+     <use href="#lpGlimmer" transform="translate(70 541) scale(1.23)" fill="#ffc452"/>
+     <use href="#lpGlimmer" transform="translate(94 520) scale(.55)" fill="#ff97b0"/>
+    </g>
+    <circle cx="36" cy="586" r="3.2" fill="#ffbacf"/>
+    <use href="#lpGlimmer" transform="translate(134 611) scale(.75)" fill="#ff91ac"/>
+   </g>
+   <g data-scene="surf">
+    <path fill="url(#lpSwell)" opacity=".48" d="M-8 685C151 691 230 828 548 739V823H-8Z"/>
+    <path fill="url(#lpSea)" d="M-7 680Q34 596 100 649C62 636 56 683 99 722Q141 759 291 819H-7Z"/>
+    <path fill="#e8fffd" d="M-6 678Q29 598 102 648Q109 655 99 653C74 645 70 664 63 668Q57 672 58 660C42 665 43 696 34 695Q24 693 34 666Q20 669 17 679T5 680Q3 675-6 693Z"/>
+    <path fill="#fff" d="M-4 670Q42 595 104 648Q112 658 98 649Q39 615-4 680Z"/>
+    <path fill="none" stroke="white" stroke-width="3" stroke-linecap="round" d="M59 675Q38 737 217 798M58 692Q61 708 72 716" opacity=".8"/>
+    <path fill="url(#lpSwell)" stroke="url(#lpSnowLight)" stroke-width="4" d="M-6 727C124 784 190 707 357 765S525 789 554 798V834H-6Z"/>
+    <g fill="#fff" class="lpSwim">
+     <use href="#lpFish" transform="translate(97 776) rotate(-9) scale(.84)"/>
+     <use href="#lpFish" transform="translate(130 764) rotate(-13) scale(.57)"/>
+     <use href="#lpFish" transform="translate(139 786) rotate(-8) scale(.48)"/>
+    </g>
+    <g class="lpBreathe" color="#4fcfd0">
+     <use href="#fizzBead" transform="translate(50 539) scale(1.02)"/>
+     <use href="#fizzBead" transform="translate(81 489) scale(.5)"/>
+     <use href="#fizzBead" transform="translate(101 595) scale(.72)"/>
+     <circle cx="70" cy="579" r="3.4" fill="#7adee1"/><circle cx="143" cy="628" r="3.8" fill="#81d7f5"/>
+    </g>
+    <g fill="white">
+     <ellipse cx="18" cy="713" rx="12" ry="2.3"/><circle cx="42" cy="724" r="3"/>
+     <ellipse cx="216" cy="766" rx="18" ry="2"/>
+    </g>
+   </g>
+   <g data-scene="sakura">
+    <path fill="url(#lpMist)" opacity=".43" d="M-9 638C162 649 205 836 532 703V826H-9Z"/>
+    <path fill="url(#lpMist)" opacity=".65" d="M-9 691Q22 662 53 697Q99 666 124 718Q164 695 187 740Q215 731 238 759Q282 731 322 763Q365 751 387 778Q460 742 528 782V826H-9Z"/>
+    <path fill="white" opacity=".66" d="M-5 749Q28 710 68 740Q106 722 123 764Q176 735 204 780Q228 772 253 799Q302 754 350 794Q407 773 434 810H-5Z"/>
+    <g class="lpSprig">
+     <path fill="#ad7491" d="M-5 722Q28 702 62 655Q85 616 145 618Q103 610 74 631L83 593Q73 603 61 643Q27 690-5 689Z"/>
+     <path d="M18 691Q52 659 31 622M53 665Q97 657 131 670M110 618Q119 605 144 596" fill="none" stroke="#b77791" stroke-width="4" stroke-linecap="round"/>
+     <use href="#lpFlower" transform="translate(29 632) rotate(-22) scale(1.15)" color="#ffa9c4"/>
+     <use href="#lpFlower" transform="translate(77 599) rotate(12) scale(.8)" color="#ffd3df"/>
+     <use href="#lpFlower" transform="translate(76 633) rotate(17) scale(1.36)" color="#ff9ebd"/>
+     <use href="#lpFlower" transform="translate(103 620) rotate(34) scale(.92)" color="#fff3f7"/>
+     <use href="#lpFlower" transform="translate(135 619) rotate(-18) scale(.8)" color="#ffbdd2"/>
+     <use href="#lpFlower" transform="translate(147 596) rotate(23) scale(.5)" color="#ff8fb3"/>
+     <use href="#lpFlower" transform="translate(26 677) rotate(8) scale(1.52)" color="#ffafc5"/>
+     <use href="#lpFlower" transform="translate(54 659) rotate(-11)" color="#fff2f6"/>
+     <use href="#lpFlower" transform="translate(103 666) rotate(-14) scale(.9)" color="#ffbbce"/>
+     <use href="#lpFlower" transform="translate(132 671) rotate(21) scale(.57)" color="#fff7f8"/>
+    </g>
+    <g class="lpDrizzle"><use href="#lpPetal" transform="translate(69 499) rotate(48) scale(1.05)" fill="#ff9dba"/></g>
+    <g class="lpDrizzle lpLate"><use href="#lpPetal" transform="translate(33 542) rotate(-52) scale(.64)" fill="#fda4c3"/></g>
+    <use href="#lpPetal" transform="translate(155 721) rotate(126) scale(.67)" fill="#fff"/>
+    <use href="#lpPetal" transform="translate(217 718) rotate(44) scale(.8)" fill="#ffaccb"/>
+   </g>
+   <g data-scene="snow">
+    <path d="M-4 712 39 656 63 678 123 620 188 690 207 676 322 787H-4Z" fill="#c5dbfc"/>
+    <path d="M66 676 123 620 166 667 135 650 143 672 115 647 108 667 103 656Z" fill="#fff"/>
+    <path d="M123 622 135 650 143 672 116 648 106 688 80 722H48Z" fill="#a4c5ee" opacity=".42"/>
+    <path fill="url(#lpDrift)" opacity=".54" d="M-8 662C149 628 268 828 540 735V825H-8Z"/>
+    <g color="#83aee5">
+     <use href="#lpFir" transform="translate(37 709) scale(1.25)"/>
+     <use href="#lpFir" transform="translate(88 719) scale(.91)"/>
+     <use href="#lpFir" transform="translate(130 739) scale(.75)" color="#9ec3eb"/>
+     <use href="#lpFir" transform="translate(159 746) scale(.52)" color="#9ec3eb"/>
+    </g>
+    <path fill="url(#lpSnowLight)" d="M-6 678C134 689 194 829 532 746V828H-6Z"/>
+    <path fill="url(#lpDrift)" opacity=".54" d="M-6 703C164 724 176 855 536 758V828H-6Z"/>
+    <path fill="#fff" opacity=".7" d="M-6 778Q132 733 320 817H-6Z"/>
+    <g class="lpDrizzle" color="#89bdf2">
+     <use href="#lpCrystal" transform="translate(61 531) rotate(14) scale(1.02)"/>
+     <circle cx="103" cy="462" r="3.2" fill="currentColor" opacity=".54"/>
+     <circle cx="26" cy="566" r="4" fill="#fff"/>
+    </g>
+    <g class="lpDrizzle lpLate" color="#b1ccfa">
+     <use href="#lpCrystal" transform="translate(150 590) rotate(-12) scale(.72)"/>
+     <circle cx="81" cy="582" r="4.2" fill="white"/>
+     <circle cx="114" cy="561" r="2.7" fill="currentColor"/>
+    </g>
+   </g>
+  </svg>
+  <svg viewBox="0 0 1440 810" preserveAspectRatio="xMidYMid meet">
+   <g data-scene="moon">
+    <g class="lpWink lpLate">
+     <path fill="#c1ddff" opacity=".54" d="M534 159Q554 145 610 128L540 160Z"/>
+     <path fill="#c1ddff" opacity=".38" d="M553 159L578 150 555 161Z"/>
+     <use href="#lpGlimmer" transform="translate(534 160) scale(.94)" fill="#ffe4b8"/>
+     <circle cx="555" cy="132" r="2.2" fill="#b4dbff"/>
+    </g>
+    <g class="lpWink lpLate">
+     <use href="#lpGlimmer" transform="translate(69 263) scale(.68)" fill="#a9d6ff"/>
+     <use href="#lpGlimmer" transform="translate(92 246) scale(.34)" fill="#fff"/>
+    </g>
+   </g>
+   <g data-scene="sky">
+    <g class="lpWink lpLate">
+     <use href="#lpGlimmer" transform="translate(540 156) scale(1.2)" fill="#ff93ae"/>
+     <use href="#lpGlimmer" transform="translate(566 180) scale(.64)" fill="#ffcb52"/>
+    </g>
+    <circle cx="514" cy="132" r="3.4" fill="#81e6cf"/>
+    <use href="#lpGlimmer" transform="translate(73 283) scale(.86)" fill="#6cdbc7"/>
+    <circle cx="50" cy="253" r="3.2" fill="#ffb6ce"/>
+   </g>
+   <g data-scene="surf">
+    <g color="#68b5d2" class="lpBreathe lpLate">
+     <use href="#lpGull" transform="translate(534 149) rotate(-9)"/>
+     <use href="#lpGull" transform="translate(568 168) rotate(8) scale(.64)"/>
+    </g>
+    <g color="#70cdee" class="lpBreathe">
+     <use href="#fizzBead" transform="translate(68 278) scale(.76)"/>
+     <use href="#fizzBead" transform="translate(86 247) scale(.39)"/>
+    </g>
+   </g>
+   <g data-scene="sakura">
+    <g class="lpBreathe">
+     <use href="#lpFlower" transform="translate(546 148) rotate(10) scale(.86)" color="#ffb2cb"/>
+     <use href="#lpPetal" transform="translate(518 142) rotate(-45) scale(.59)" fill="#eca2ca"/>
+    </g>
+    <g class="lpDrizzle lpLate"><use href="#lpPetal" transform="translate(572 190) rotate(29) scale(.73)" fill="#ff8eb2"/></g>
+    <g class="lpDrizzle"><use href="#lpPetal" transform="translate(66 269) rotate(-40) scale(.96)" fill="#ff9cbc"/></g>
+   </g>
+   <g data-scene="snow">
+    <g class="lpDrizzle lpLate" color="#82a8ef">
+     <use href="#lpCrystal" transform="translate(546 147) rotate(-17)"/>
+     <circle cx="572" cy="177" r="4.2" fill="#96d4ec"/>
+     <circle cx="511" cy="128" r="3.5" fill="white"/>
+    </g>
+    <g class="lpDrizzle" color="#8cbce9">
+     <use href="#lpCrystal" transform="translate(76 246) rotate(-9) scale(.75)"/>
+     <circle cx="47" cy="283" r="3.6" fill="currentColor" opacity=".54"/>
+    </g>
+   </g>
+  </svg>
+ </svg>
+ <canvas id="theme-scene" aria-hidden="true"></canvas>
+</div>
+<main id="wrap">
+<header>
+ <div id="brand"><button id="back" type="button" class="brandIcon" aria-label="退出游戏" title="退出游戏" data-i="brand"></button>
+  <b class="roundType"><span>诺·星球</span><svg aria-hidden="true" viewBox="0 0 356 102" stroke-width="9.6">
+   <g transform="rotate(-3 50 50)">
+    <path d="M13 10l9 9M7 37h10q4 0 4 5v40q0 5 4 2l9-8M36 18h56M49 8v20M78 8v20M34 41h59M60 32Q55 51 36 63"/>
+    <rect x="49" y="58" width="39" height="32" rx="7"/>
+   </g>
+   <circle cx="122" cy="51" r="9.4" stroke="none" fill="currentColor"/>
+   <g transform="translate(146 0) rotate(2 50 50)">
+    <rect x="20" y="9" width="60" height="30" rx="7" stroke-width="8.8"/>
+    <path d="M21 24h58" stroke-width="8.3"/>
+    <path d="M25 49Q21 59 11 66M23 56h61M51 47v43M25 73h54M9 91h82"/>
+   </g>
+   <g transform="translate(256 0) rotate(-3 50 50)" stroke-width="8.9">
+    <path d="M7 17h24M19 18v56M8 46h22M6 80l23-10"/>
+    <path d="M40 26h52M63 8v75q0 11-14 7M78 8l7 6M42 41l8 10M52 61Q46 69 40 74M89 40L77 51M64 36Q73 64 92 78"/>
+   </g>
+  </svg></b>
+  <span class="brandName">NotaNova</span>
+ </div>
+ <nav id="libraryNav" class="subrow" aria-label="曲库工具">
+  <button id="explore"><i class="subIcon"></i>在线谱库</button>
+  <button id="bring" title="导入包含谱面和音乐的单曲 ZIP"><i class="subIcon" data-i="import"></i>导入谱面</button>
+  <button id="learn"><i class="subIcon" data-i="guide"></i>游玩指南</button>
+ </nav>
+ <div id="tools">
+ <button class="round" id="sound" aria-label="声音" title="静音" data-i="sound"></button>
+ <button class="round" id="prefs" aria-label="设置" title="设置" data-i="prefs"></button>
+ </div>
+</header>
+<canvas id="universe" width="1280" height="1170" aria-label="会眨眼和弹跳的唱片星球"></canvas>
+<section id="home" class="page">
+ <div id="homeCopy">
+ <div id="logo" aria-label="NotaNova"><svg viewBox="0 0 554 118" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+ <g><path d="M12 94V24L66 94V24"/><circle cx="113" cy="67" r="25.6"/><path d="M164 25V72Q164 94 187 94M154 46H181"/><circle cx="225" cy="67" r="26.6"/><path d="M252 41V94"/></g>
+ <g stroke="#ff728e"><path d="M287 94V24L343 94V24"/><circle cx="390" cy="67" r="25.6"/><path d="M431 41L451 94 472 41"/><circle cx="514" cy="67" r="26.6"/><path d="M541 41V94"/></g>
+ <path d="M417 3Q419 19 435 21Q419 23 417 39Q414 23 399 21Q414 19 417 3" stroke="none" fill="#252530"/>
+ </svg></div>
+ <nav id="homeNav">
+ <button id="begin" type="button" aria-label="开始">
+  <span class="meteor"><span class="impact">
+  <svg viewBox="0 0 332 116" aria-hidden="true">
+   <defs>
+    <path id="startSpark" d="M0 -21 Q3.7 -3.7 21 0 Q3.7 3.7 0 21 Q-3.7 3.7 -21 0 Q-3.7 -3.7 0 -21"/>
+    <g id="moonPlane">
+     <path d="M-21.2-6.7 19-15.6Q22.6-16.5 21.1-13.3L6.8 18.3Q5.9 20.6 3.6 18.6L-6.1 8.8-15.9 13.7Q-17.9 14.8-17 12.5L-12.4 2-22.2-3.1Q-26.2-5.4-21.2-6.7Z"/>
+     <path stroke="none" fill="currentColor" opacity=".50" d="M-12.4 2-8.2 6.8-6.1 8.8-15.9 13.7Q-17.9 14.8-17 12.5Z"/>
+     <path stroke="none" fill="currentColor" d="M-12.4 2 12.3-10.1Q13.1-10.6 12.4-9.8L-8.2 6.8Z"/>
+     <path stroke="none" fill="currentColor" opacity=".2" d="M-21.2-6.7 19-15.6Q21.4-16.3 21.4-15.1L-12.4 2-22.2-3.1Q-26.2-5.4-21.2-6.7Z"/>
+    </g>
+    <g id="seaFoam" fill="none" stroke="currentColor" stroke-linecap="round">
+     <circle r="14" stroke-width="3.6"/><path d="M-9-2Q-8-8-2-9" stroke-width="3.2"/>
+    </g>
+   </defs>
+   <g class="noteTip">
+    <circle class="halo" cx="271" cy="58" r="57" pathLength="360" stroke-dasharray="198 14 7 120 7 14"
+     stroke-dashoffset="99" fill="none" stroke="#ff708d" stroke-width="5.5" stroke-linecap="round"/>
+    <circle class="haloSpin" cx="271" cy="58" r="57" pathLength="360" stroke-dasharray="168 12"
+     stroke-dashoffset="84" fill="none" stroke="#ff708d" stroke-width="5.5" stroke-linecap="round"/>
+   </g>
+   <rect class="ribbon under" x="5" y="18" width="311" height="90" rx="45" fill="#ffbfce"/>
+   <rect class="ribbon" x="5" y="13" width="311" height="90" rx="45" fill="currentColor"/>
+   <g class="air" fill="none" stroke="#ff8da6" stroke-linecap="round" stroke-width="4.5">
+    <path opacity=".5" d="m36 64 7-12"/><path opacity=".72" d="m48 66 9-16"/><path d="m61 68 11-20"/>
+   </g>
+   <g class="noteTip">
+    <use class="star" href="#startSpark" x="271" y="58" fill="#ff819b"/>
+    <path class="startPlay" fill="#fff" d="M259 42Q259 35 265 39L291 54Q297 58 291 62L265 77Q259 81 259 74Z"/>
+    <g class="burst dust">
+     <use href="#startSpark" transform="translate(232 -5) scale(.48)" fill="#ff708d"/>
+     <use href="#startSpark" transform="translate(335 26) scale(.7)" fill="#ffcd56"/>
+     <use href="#startSpark" transform="translate(315 116) scale(.45)" fill="#60d8bd"/>
+    </g>
+   </g>
+  </svg>
+  <b class="roundType"><span>开始</span><svg aria-hidden="true" viewBox="0 0 216 102">
+   <path transform="rotate(-3 50 51)" stroke-width="12.8" d="M14 15Q50 13 86 15M7 49Q49 47 93 49M33 16v30Q34 78 14 90M68 15v76"/>
+   <g transform="translate(116 0) rotate(2 50 50)" stroke-width="11.6">
+    <path d="M22 9Q17 36 10 55Q8 60 14 62Q30 69 41 81M6 34h28q5 0 4.5 7Q35 76 9 91M70 9Q63 24 51 38Q48 43 55 42Q73 42 90 38M81 24l13 20"/>
+    <rect x="52" y="59" width="39" height="32" rx="8"/>
+   </g>
+  </svg></b>
+  <span class="playEffects" aria-hidden="true"></span>
+  </span></span>
+ </button>
+ </nav></div>
+</section>
+<section id="library" class="page" hidden>
+ <aside id="album">
+ <div class="sleeve"><div class="record" aria-hidden="true"><canvas width="628" height="628" id="grooves"></canvas></div><div class="jacket"><img alt="曲绘" id="jacket"><button id="sample" aria-label="试听" title="试听 / 暂停"></button></div></div>
+ <h1 id="name"></h1><div id="artist"></div>
+ <div id="credits"></div>
+ <div id="best"></div>
+ <div class="actions"><button type="button" class="round" id="removeCopy" aria-label="删除本地副本" title="删除本地副本" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="binLid" d="M3 6h18M9 6V3h6v3"/><path d="M5 6l1 14q0 1 2 1h8q2 0 2-1l1-14M10 10v7m4-7v7"/></svg></button><button class="holdBtn" id="go" aria-label="游玩"><i class="head"><span data-i="play"></span><span class="planet-glint" aria-hidden="true"></span></i></button><button class="round" id="auto" title="自动演示" aria-label="自动演示" data-i="auto"></button></div>
+ </aside>
+ <div id="catalog">
+ <div id="bar"><h2>曲库 <small id="count"></small></h2><div class="barTools">
+ <label id="searchBox"><span data-i="search"></span><input id="search" maxlength="70" placeholder="搜索曲名 / 曲师" autocomplete="off" type="search"></label>
+ <div id="order">
+  <button class="round" id="sort" aria-label="曲库排序" aria-haspopup="menu" aria-expanded="false" aria-controls="sortMenu" data-i="order"></button>
+  <div id="sortMenu" role="menu" aria-label="曲库排序" hidden>
+   <button data-sort="title" role="menuitemradio"><i data-i="songTitle"></i>曲名<i class="orderArrow" data-i="down"></i></button>
+   <button data-sort="level" role="menuitemradio"><i data-i="bars"></i>难度<i class="orderArrow" data-i="down"></i></button>
+   <button data-sort="score" role="menuitemradio"><i data-i="star"></i>得分<i class="orderArrow" data-i="down"></i></button>
+  </div>
+ </div>
+ <button class="round" title="随机选曲" aria-label="随机选曲" id="shuffle" data-i="shuffle" disabled></button>
+ <button class="round" title="刷新曲库" aria-label="刷新曲库" id="refresh" data-i="refresh"></button>
+ </div></div>
+ <div id="list" role="listbox" aria-label="曲目" tabindex="0"></div>
+ <input type="range" id="songScroll" min="0" step="1" value="0" aria-label="滚动曲库" aria-controls="list" aria-orientation="vertical" hidden>
+ </div>
+</section>
+<section id="online" class="page" hidden aria-label="在线谱库"></section>
+<section id="settings" class="page" hidden>
+ <div class="demo"><canvas id="meter" width="720" height="870"></canvas><div id="try">点击上方区域试打</div></div>
+ <div class="sheet"><h2>设置</h2><div id="fields"></div><button class="link" id="reset">恢复默认</button></div>
+</section>
+<section id="guide" class="page" hidden>
+ <h2>游玩指南</h2><p>音符和判定圈重合时点击屏幕。双押可以同时按鼠标左右键，或同时按两个字母键。</p>
+ <div class="lessons"></div>
+ <button class="holdBtn" id="toLibrary"><i class="head" data-i="play"></i><b>去选曲</b></button>
+</section>
+<section id="results" class="page" hidden>
+ <div class="outL">
+  <div class="pressing">
+   <canvas id="staff" width="1280" height="896" aria-hidden="true"></canvas>
+   <div id="lp"><canvas width="690" height="690" id="platter" aria-hidden="true"></canvas></div>
+   <img id="finalArt" alt="曲绘">
+   <canvas id="chimes" width="1280" height="896" aria-hidden="true"></canvas>
+  </div>
+  <h2 id="finalName"></h2><div id="finalArtist"></div><div id="finalMeta"></div>
+ </div>
+ <div class="outR">
+  <div class="report"><div id="status"></div><span id="demoFlag" hidden><span data-i="auto"></span>自动演示</span><div id="personal"></div></div>
+  <div id="finalLine"><div id="score"></div><div id="finalRank" class="medal" role="img" hidden></div></div>
+  <div id="distribution" aria-hidden="true"></div>
+  <div id="stats"></div>
+  <div class="replay"><button class="holdBtn" id="again"><i class="head"><span data-i="refresh"></span></i><b>再来一次</b></button><button id="return" class="link"><span data-i="back"></span>返回选曲</button></div>
+ </div>
+</section>
+<footer>
+ <button type="button" class="round" id="theme-switch" aria-label="切换主题" title="切换主题">
+  <svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M6 17A14.6 14.6 0 0 1 31 10L34.5 14M34.5 6V14H26.5M34 23A14.6 14.6 0 0 1 9 30L5.5 26M5.5 34V26H13.5"/>
+   <g stroke="none"></g>
+  </svg>
+ </button>
+ <button id="now" aria-expanded="false" aria-controls="mixPanel"><span id="eq"><i></i><i></i><i></i><i></i></span><span id="nowText"></span><i data-i="down"></i></button>
+ <section id="mixPanel" hidden aria-label="首页播放器">
+  <div id="mixEditor" hidden>
+   <div class="mixTitle"><b id="mixHeading">全部曲目</b><small id="mixSize"></small><button id="allTracks" aria-controls="mixRows"><i data-i="swap"></i><span>我的歌单</span></button><button id="foldMix" aria-label="收起列表" data-i="down"></button></div>
+   <div class="mixViewport">
+    <div id="mixRows" aria-labelledby="mixHeading"></div>
+    <input type="range" id="mixScroll" min="0" step="1" value="0" aria-label="滚动播放列表" aria-controls="mixRows" aria-orientation="vertical" hidden>
+   </div>
+  </div>
+  <div class="mixTransport">
+   <button id="loopOne" aria-label="单曲循环" title="单曲循环" aria-pressed="false" data-i="repeatOne"></button>
+   <button id="prevTrack" aria-label="上一首" title="上一首" data-i="skip"></button>
+   <button id="pauseTrack" aria-label="暂停" title="暂停" data-i="pause"></button>
+   <button id="nextTrack" aria-label="下一首" title="下一首" data-i="skip"></button>
+   <button id="editQueue" aria-label="编辑歌单" title="编辑歌单" aria-expanded="false" aria-controls="mixEditor" data-i="queue"></button>
+  </div>
+ </section>
+
+</footer>
+</main></div>
+<div id="stage" hidden></div>
+<div id="curtain" role="status" hidden><div id="loadingWord" aria-label="NotaNova"></div><span></span><i id="loadingHalo" aria-hidden="true"></i><i id="loadingRim" aria-hidden="true"></i></div>
+<div id="toast" role="status" hidden></div>
+<dialog id="prompt"><h2></h2><p></p><div><button id="no" class="link">取消</button><button id="yes"></button></div></dialog>
+<script src="tempo.js"></script><script src="practice.js"></script><script src="theme-art.js"></script><script src="pc-theme.js"></script><script src="expressions.js"></script><script src="play/note-shapes.js"></script><script src="motion.js"></script><script src="transition.js"></script><script src="sparks.js"></script><script src="radio.js"></script><script src="launch.js"></script><script src="medal.js"></script><script src="finale.js"></script><script src="encore.js"></script><script src="sort.js"></script><script src="hue.js"></script><script src="hits.js"></script><script src="home-player.js"></script><script src="opening.js"></script><script src="game.js"></script><script src="pc-online.js"></script><script src="vote.js"></script><script src="cloud-radio.js"></script><script src="difficulty.js"></script><script src="online.js"></script><script src="brand-face.js"></script><script src="menu-cursor.js"></script><script src="ui-click.js"></script><script src="update.js"></script></body></html>

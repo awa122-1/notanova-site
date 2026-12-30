@@ -1,0 +1,27 @@
+/* The hidden player footer still occupies the bottom strip of the game canvas. */
+body[data-page=results] #wrap>footer{pointer-events:none}
+#novaVote{
+ display:grid;grid-template-columns:1fr 400px 1fr;align-items:center;gap:13px;
+ margin:6px auto 0;width:100%;height:84px;color:#675e6e;font-size:24px;
+ font-weight:650;line-height:1.15;user-select:none;-webkit-user-select:none;
+ -webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;
+}
+#novaVote .voteLabel{text-align:right}
+#novaVote .voteValue{color:#8d8392;text-align:left;font-weight:500;font-size:22px}
+#novaVote.rated .voteValue{color:#ed5277;font:700 34px/1 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+#novaVote .voteStars{
+ display:flex;align-items:center;height:100%;cursor:pointer;touch-action:none;
+ outline:none;border-radius:50px;
+}
+#novaVote .voteStars:focus-visible:not(.pointing){outline:3px solid #ff88a3;outline-offset:1px}
+#novaVote .voteStars>span{display:grid;place-items:center;position:relative;width:20%;height:100%;pointer-events:none}
+#novaVote svg{width:55px;height:55px;stroke-width:2.7;fill:#ffe8ef;stroke:#ed9bb0}
+#novaVote path+path{fill:#ff7193;stroke:#ee587e;display:none}
+#novaVote :is(.full,.half) path+path{display:block}
+#novaVote .half path+path{clip-path:inset(-5% 50% -5% -5%)}
+#novaVote i{position:absolute;opacity:0;width:15px;height:15px;top:13px;right:8px;background:#ffc852;mask:var(--glint-mask)}
+#novaVote i+i{width:9px;height:9px;top:28px;left:8px;background:#57d6b6;mask:none;border-radius:50%}
+@keyframes novaVoteIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.reduce) #novaVote{animation:novaVoteIn .36s var(--ease) .34s backwards}
+}

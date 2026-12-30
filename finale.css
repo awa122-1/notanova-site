@@ -1,0 +1,146 @@
+#celebration{
+ position:fixed;inset:0;z-index:18;isolation:isolate;overflow:hidden;
+ display:grid;place-items:center;pointer-events:auto;font-size:min(15.2vh,8.56vw)
+}
+#celebration[data-tier=clear]{
+ --edge:#d94674;--shine:#ff8da7;--rim:#f799b4;--satellite:#80dcca;
+ --honey:#fff2ea;--milk:#ffe6e7;--paper:linear-gradient(125deg,#fae6f0,#ffebee 55%,#fbe1ef);
+ --caption:#8b6579;--aura:.38;--kick:.46;--ink:#ff7698;
+ --loop:4.46em;--center:51%;color:#f8678c;
+ background:linear-gradient(115deg,#efd6e0,#f5dee0 52%,#efd8e7)
+}
+#celebration[data-tier=fc]{
+ --edge:#118e99;--shine:#44d2bd;--rim:#42cdbf;--satellite:#ff95aa;
+ --honey:#f2fff4;--milk:#dff8ef;--paper:linear-gradient(125deg,#dcf6ee,#dbf8f6 55%,#ddeefb);
+ --caption:#507779;--aura:.44;--kick:.73;--ink:#27d3ae;
+ --loop:5.96em;--center:52%;color:#24c6b0;
+ background:linear-gradient(115deg,#cee7e2,#daf1e7 52%,#cfe5ee)
+}
+#celebration[data-tier=ap]{
+ --edge:#ed7c56;--shine:#ff829d;--rim:#ffb55b;--satellite:#5cd8c0;
+ --honey:#ffebcd;--milk:#ffe3d8;--paper:linear-gradient(125deg,#fbe3ea,#ffdfde 55%,#f9e3ed);
+ --caption:#82627c;--aura:.5;--kick:1;--ink:#ffa819;
+ --loop:6.387em;--center:54.5%;color:#ffb627;
+ background:linear-gradient(115deg,#f3d5d7,#f5dcd4 52%,#eed5e0)
+}
+#celebration:before{content:"";position:absolute;inset:0;opacity:.30;background:radial-gradient(#fff9f9 1.3px,transparent 1.7px) center/3.5vmin 3.5vmin;mask-image:linear-gradient(to right,black,transparent 36% 64%,black)}
+#celebration.covering:before{opacity:0}
+.victorySky{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 58% 64% at 50% 47%,var(--honey) 3%,var(--milk) 52%,transparent 100%),var(--paper)}
+.victoryWord{display:flex;position:absolute;top:48%;color:var(--ink);transform:translateY(-50%) rotate(-4deg) skew(-5deg);justify-content:center;align-items:center}
+.victoryWord>i{display:block;position:relative;width:.812em;height:1em;transform-origin:50% 90%}
+.victoryWord>b{width:.47em}
+#celebration[data-tier=clear] .victoryWord{font-size:1.12em}
+.victoryTitle{position:absolute;top:73%;width:max-content;max-width:min(76vw,98vh);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--caption);font-size:.193em;font-weight:700;letter-spacing:.055em}
+.victoryTitle:before,.victoryTitle:after{content:"";display:inline-block;vertical-align:middle;width:.62em;height:.62em;mask:var(--glint-mask);background:var(--shine);margin:0 .83em}
+.victoryField{position:absolute;width:min(100vw,176vh);height:min(100vh,56.25vw);inset:0;margin:auto}
+.victoryDot{position:absolute;width:var(--size);height:var(--size);border-radius:100%;background:var(--shine);opacity:.62}
+.victoryDot:nth-child(3n+1){mask:var(--glint-mask);border-radius:0}
+.victoryDot:nth-child(3n+2){height:calc(var(--size)*1.9);width:calc(var(--size)*.43);border-radius:999px;transform:rotate(-30deg);background:currentColor}
+.victoryDot:nth-child(3n){width:1.8vmin;height:1.8vmin;background:none;border:.4vmin solid var(--rim)}
+.victoryDot:nth-child(5n){background:#ff89ac}
+.victoryDot:nth-child(7n){background:var(--satellite)}
+.victoryAura{position:absolute;width:103vmin;height:103vmin;opacity:var(--aura)}
+.victoryCrown{position:absolute;width:.74em;height:.54em;left:-.16em;top:-.39em;transform:rotate(-18deg) skew(5deg);transform-origin:55% 96%}
+.victoryWord>i>em{position:absolute;top:-12%;right:-15%;width:.37em;height:.37em;background:white;mask:var(--glint-mask);opacity:.92;scale:.66;pointer-events:none}
+.victoryWord>i:nth-of-type(odd)>em{top:auto;bottom:-.04em;right:.1em;width:.22em;height:.22em}
+/* Counter-skew the moving star and put the near half above the lettering. */
+.victoryTrail{position:absolute;top:36%;left:var(--center);width:var(--loop);height:calc(var(--loop)*.28934);transform:translate(-50%,-50%) skew(5deg) rotate(-27deg);pointer-events:none}
+.victoryTrail.near{z-index:2}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.reduce) #celebration .victoryWord i{animation:winStamp .82s var(--at) linear backwards,winHop .435s var(--hop) linear}
+ body:not(.reduce) #celebration .victoryCrown{animation:winCrown .78s .42s linear backwards}
+ body:not(.reduce) #celebration .victorySky{animation:winLight .97s ease-in-out both}
+ body:not(.reduce) #celebration:not(.closing) .victoryTitle{animation:captionArrive .52s .67s ease-out backwards}
+ body:not(.reduce) #celebration:not(.closing) .victoryField{animation:starsApart 1.12s .32s cubic-bezier(.18,.62,.3,1) backwards}
+ body:not(.reduce) #celebration:not(.closing) .victoryAura{animation:stellarBloom 1.51s .32s cubic-bezier(.18,.62,.3,1) backwards}
+}
+
+@keyframes captionArrive{from{transform:translateY(18%);opacity:0}}
+@keyframes starsApart{from{transform:scale(.4)}}
+@keyframes starsTurn{0%{rotate:-65deg;scale:.17;opacity:0}64%{opacity:1;scale:1.12}100%{rotate:0deg;scale:1}}
+@keyframes stellarBloom{0%{opacity:0;transform:scale(.31) rotate(-16deg)}46%{opacity:1}100%{transform:none}}
+@keyframes typeLight{0%{opacity:0;transform:scale(.2) rotate(-52deg)}47%{opacity:1;transform:scale(1.3)}100%{opacity:.9;transform:scale(.76) rotate(40deg)}}
+@keyframes winLight{from{opacity:0}to{opacity:1}}
+@keyframes winStamp{
+ 0%{opacity:0;transform:translateY(17%) scale(.78,.68);animation-timing-function:cubic-bezier(.21,.62,.4,1)}
+ 31%{opacity:1;transform:translateY(calc(-14% * var(--kick))) scale(.99,calc(1 + .1 * var(--kick)));animation-timing-function:ease-in}
+ 51%{transform:translateY(2%) scale(1.04,calc(1 - .145 * var(--kick)));animation-timing-function:ease-out}
+ 69%{transform:translateY(calc(-8% * var(--kick))) scale(.98,1.05);animation-timing-function:ease-in}
+ 84%{transform:translateY(1%) scale(1.025,.96);animation-timing-function:ease-out}
+ 94%{transform:translateY(-1.5%) scale(.996,1.01)}
+ 100%{transform:none}
+}
+@keyframes winCrown{
+ 0%{opacity:0;translate:-25% -116%;rotate:-41deg;scale:.42;animation-timing-function:ease-in}
+ 32%{opacity:1;translate:0 7%;rotate:9deg;scale:1.14 .8;animation-timing-function:ease-out}
+ 52%{translate:4% -34%;rotate:17deg;scale:.94 1.09;animation-timing-function:ease-in}
+ 70%{translate:0 3%;rotate:-7deg;scale:1.06 .92;animation-timing-function:ease-out}
+ 85%{translate:-1% -9%;rotate:3deg;scale:.99 1.03}
+ 100%{translate:0;rotate:0deg;scale:1}
+}
+/* A single follow-through wave starts after the opening stamp settles. */
+@keyframes winHop{
+ 0%{transform:none;animation-timing-function:ease-in}
+ 12%{transform:translateY(2%) scale(1.038,calc(1 - .086 * var(--kick)));animation-timing-function:cubic-bezier(.2,.68,.42,1)}
+ 43%{transform:translateY(calc(-23% * var(--kick))) scale(.981,calc(1 + .065 * var(--kick))) rotate(calc(-2.3deg * var(--kick)));animation-timing-function:cubic-bezier(.5,0,.78,.33)}
+ 72%{transform:translateY(1.4%) scale(1.043,calc(1 - .088 * var(--kick))) rotate(1.1deg);animation-timing-function:ease-out}
+ 87%{transform:translateY(-3.5%) scale(.993,1.016);animation-timing-function:ease-in-out}
+ 100%{transform:none}
+}
+/* Two motions live on different properties. Confetti continues drifting
+   before and after the short hop that follows the nearest letter. */
+@media(prefers-reduced-motion:no-preference){
+ body:not(.reduce) #celebration .victoryDot{
+  animation:starsTurn .66s var(--lag) var(--pop) backwards,
+   winDrift var(--cycle) var(--phase) ease-in-out infinite alternate,
+   winEcho .55s var(--echo) linear
+ }
+ body:not(.reduce) #celebration .victoryDot:nth-child(3n+2){--lean:-30deg}
+ body:not(.reduce) #celebration .victoryRay{
+  transform-box:fill-box;transform-origin:center;
+  animation:winRayDrift var(--cycle) var(--phase) ease-in-out infinite alternate,
+    winRayEcho .62s var(--echo) ease-in-out
+ }
+ body:not(.reduce) #celebration .victoryWord>i>em{
+  animation:typeLight .58s calc(.6s + var(--at)) ease-in-out both,winTwinkle .48s var(--hop) ease-out
+ }
+}
+@keyframes winDrift{
+ 0%{transform:translate3d(calc(-1 * var(--dx)),var(--dy),0) rotate(calc(var(--lean,0deg) - 24deg))}
+ 51%{transform:translate3d(calc(.83 * var(--dy)),calc(-.45 * var(--dy)),0) rotate(calc(var(--lean,0deg) + 7deg))}
+ 100%{transform:translate3d(var(--dx),calc(-1.6 * var(--dy)),0) rotate(calc(var(--lean,0deg) + 46deg))}
+}
+@keyframes winEcho{
+ 0%{translate:0 0;scale:1;opacity:.62;animation-timing-function:cubic-bezier(.24,.56,.32,1)}
+ 36%{translate:0 calc(-1.4 * var(--dy));scale:1.22;opacity:.94;animation-timing-function:ease-in}
+ 78%{translate:0 .3vmin;scale:.94;opacity:.56;animation-timing-function:ease-out}
+ 100%{translate:0 0;scale:1;opacity:.62}
+}
+@keyframes winRayDrift{
+ from{transform:translate(calc(-1 * var(--dx)),var(--dy)) rotate(-9deg);opacity:.5}
+ 50%{transform:translate(0,calc(-.33 * var(--dy))) rotate(6deg);opacity:1}
+ to{transform:translate(var(--dx),calc(-1.4 * var(--dy))) rotate(18deg);opacity:.7}
+}
+@keyframes winRayEcho{
+ 0%,100%{translate:0 0;scale:1}
+ 36%{translate:0 calc(-1.25 * var(--dy));scale:1.28}
+ 83%{translate:0 .22vmin;scale:.93}
+}
+@keyframes winTwinkle{
+ 0%,100%{scale:.66;rotate:0deg}
+ 42%{scale:1;rotate:42deg}
+}
+
+
+/* Crossfade from the held field into the existing NotaNova loading mark. */
+#curtain.ending{z-index:19}
+#curtain.ending #loadingRim{border-width:.32vmin;border-color:#ffb6c888}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.reduce) #celebration.closing .victoryWord{animation:gatherWord .62s cubic-bezier(.45,0,.31,1) both}
+ body:not(.reduce) #celebration.closing .victoryField,
+ body:not(.reduce) #celebration.closing .victoryAura{animation:gatherOrbit .68s cubic-bezier(.45,0,.28,1) both}
+ body:not(.reduce) #celebration.closing .victoryTitle{animation:captionLeave .41s ease-in both}
+}
+@keyframes gatherWord{0%{opacity:1;scale:1}18%{opacity:1;scale:1.022}69%,100%{opacity:0;scale:.72}}
+@keyframes gatherOrbit{to{scale:.53;opacity:0;rotate:13deg}}
+@keyframes captionLeave{to{opacity:0;translate:0 10px}}

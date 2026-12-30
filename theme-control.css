@@ -1,0 +1,101 @@
+#theme-scene{position:absolute;inset:0;width:100%;height:100%;z-index:1;opacity:0}
+body:not([data-page=home]):not(.crossing) #theme-scene{visibility:hidden}
+body:is([data-page=home],.crossing) footer{justify-content:flex-start;gap:22px}
+#theme-switch{width:52px;height:52px;flex:none;background:#fffefef0;color:var(--ink);box-shadow:inset 0 0 0 1.6px #34273913,0 3px 0 #342b3710,0 4px 14px #30203808}
+#theme-switch svg{width:31px;height:31px;pointer-events:none}
+#theme-switch:hover{background:var(--ink);color:white}
+#theme-switch:hover svg{animation:none;rotate:12deg}
+#theme-switch svg{transition:rotate .35s var(--pop)}
+body #theme-switch[aria-disabled=true]{cursor:default;opacity:.72}
+body #theme-switch[aria-disabled=true]:is(:active,.pressed){transform:none!important}
+body #theme-switch[aria-disabled=true]:hover{transform:none}
+body #theme-switch[aria-disabled=true] svg{rotate:0deg}
+body:not([data-page=home]):not(.crossing) #theme-switch{display:none}
+body.crossing #theme-switch{pointer-events:none;visibility:visible}
+body:not([data-page=home]):not(.crossing) footer:has(#now[hidden]){display:none}
+body[data-page=home] #now{padding:0 12px;color:var(--ink)}
+body[data-page=home]:not(.crossing) #nowText:not(:empty){text-shadow:0 1px 3px #fff}
+html:not([data-theme=sky]) #now{background:#ffffffab;box-shadow:0 2px 10px #30203506;border-radius:32px}
+@media (prefers-reduced-motion:reduce){#theme-switch svg{transition:none}}
+#sky{isolation:isolate}
+/* Bank the fish as the ribbon folds. The bubbles share the original burst. */
+html[data-theme=surf] #begin .star{transform:rotate(-7deg);stroke-linejoin:round}
+html[data-theme=surf] #begin:not(.armed) .star{fill:#adf6ee}
+html[data-theme=surf] #home #begin.armed .star{transform:translate(40px,-39px) rotate(-17deg) scale(.81);stroke-width:3.5;fill:var(--theme-aqua)}
+html[data-theme=surf] #begin .burst use{color:var(--theme-pink)}
+html[data-theme=surf] #begin .burst use:nth-child(2){color:var(--theme-aqua)}
+html[data-theme=surf] #begin .burst use:nth-child(3){color:var(--theme-strong)}
+html[data-theme=surf] #go .planet-glint{
+ transform:rotate(-16deg);
+ background:radial-gradient(circle at 48% 30%,#dcfcff 1.6px,transparent 2px),
+  radial-gradient(circle at 34% 44%,#dcfcff 1.3px,transparent 1.7px),
+  radial-gradient(circle at 49% 47%,#dcfcff 1px,transparent 1.4px),var(--theme-gold)
+}
+html[data-theme=surf] #go.armed .planet-glint{transform:rotate(13deg) scale(1.1)}
+
+/* Keep the orange segments on a cream disc, clear of the brand's dark rim. */
+#back .citrusPith{display:none}
+html[data-theme=citrus] #back .citrusPith{display:block}
+#citrusFizz{position:absolute;inset:0;z-index:1;visibility:hidden;opacity:0;pointer-events:none}
+html[data-theme=citrus] body[data-page=library] #citrusFizz{opacity:1;visibility:visible;transition-delay:0s}
+@keyframes sodaLift {
+ 0%,100%{transform:translate(0,5px)}
+ 50%{transform:translate(3px,-8px)}
+}
+@media (prefers-reduced-motion:no-preference) {
+ #citrusFizz{transition:opacity .48s ease,visibility 0s linear .48s}
+ html[data-theme=citrus] body[data-page=library]:not(.reduce,[data-quality=low]) #citrusFizz .fizzLift {
+   animation:sodaLift 5.5s ease-in-out var(--lift-delay,0s) infinite
+ }
+ #citrusFizz .fizzLift:last-child{--lift-delay:-2.7s}
+}
+
+/* Only the selected scenery is painted. It fades beneath the record transition. */
+#albumDecor{position:absolute;inset:0;z-index:1;visibility:hidden;opacity:0;pointer-events:none}
+#albumDecor [data-scene]{display:none}
+html[data-theme=sky] #albumDecor [data-scene=sky],
+html[data-theme=surf] #albumDecor [data-scene=surf],
+html[data-theme=moon] #albumDecor [data-scene=moon],
+html[data-theme=sakura] #albumDecor [data-scene=sakura],
+html[data-theme=snow] #albumDecor [data-scene=snow]{display:inline}
+html[data-theme]:not([data-theme=citrus]) body[data-page=library] #albumDecor{
+ visibility:visible;opacity:1;transition-delay:0s
+}
+@keyframes lpGlow{
+ 0%,100%{opacity:.65;transform:scale(.83)}
+ 50%{opacity:1;transform:scale(1.04)}
+}
+@keyframes lpOrbitFlow{to{stroke-dashoffset:-30.6}}
+@keyframes lpGlide{
+ 0%,100%{transform:translate(-10px,2px) rotate(2deg)}
+ 50%{transform:translate(12px,-3px) rotate(-4deg)}
+}
+@keyframes lpFlutter{
+ 0%{transform:translate(2px,-25px) rotate(-16deg);opacity:0}
+ 18%{opacity:.9}
+ 47%{transform:translate(-8px,-2px) rotate(12deg)}
+ 78%{opacity:1}
+ 100%{transform:translate(6px,34px) rotate(-8deg);opacity:0}
+}
+@keyframes lpBend{50%{transform:rotate(-1.6deg)}}
+@media (prefers-reduced-motion:no-preference){
+ #albumDecor{transition:opacity .48s ease,visibility 0s linear .48s}
+ /* Only attach loops to the two active layers. Pause the pose during the exit fade. */
+ body[data-page=library] #root:not([hidden],[inert]) #albumDecor{--scene-play:running}
+ html[data-theme=sky] body:not(.reduce,[data-quality=low]) #albumDecor [data-scene=sky],
+ html[data-theme=surf] body:not(.reduce,[data-quality=low]) #albumDecor [data-scene=surf],
+ html[data-theme=moon] body:not(.reduce,[data-quality=low]) #albumDecor [data-scene=moon],
+ html[data-theme=sakura] body:not(.reduce,[data-quality=low]) #albumDecor [data-scene=sakura],
+ html[data-theme=snow] body:not(.reduce,[data-quality=low]) #albumDecor [data-scene=snow]{
+  .lpWink,.lpPulse,.lpSwim,.lpDrizzle{transform-box:fill-box;transform-origin:center}
+  .lpWink{animation:lpGlow 4.8s ease-in-out infinite}
+  .lpPulse{animation:lpGlow 6s ease-in-out -2s infinite}
+  .lpOrbitDots{animation:lpOrbitFlow 8s linear infinite}
+  .lpBreathe{animation:sodaLift 6s ease-in-out infinite}
+  .lpSwim{animation:lpGlide 7s ease-in-out infinite}
+  .lpDrizzle{animation:lpFlutter 7.8s linear -2.2s infinite}
+  .lpSprig{transform-origin:0 705px;animation:lpBend 7s ease-in-out infinite}
+  .lpLate{animation-delay:-5.2s}
+  [class^=lp]{animation-play-state:var(--scene-play,paused)}
+ }
+}

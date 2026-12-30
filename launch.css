@@ -1,0 +1,213 @@
+/* Match the quadratic silhouette of the canvas glints at every icon size. */
+:root{--glint-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 0Q59 41 100 50Q59 59 50 100Q41 59 0 50Q41 41 50 0Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+/* Contract the two round ends without stretching the artwork or moving the target. */
+#begin{--fold:.42s cubic-bezier(.42,0,.17,1);--lift:cubic-bezier(.23,.88,.29,1.23);
+ width:100%;height:116px;border-radius:60px;
+ transform:none!important;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#begin .meteor,#begin .impact{width:100%;height:100%;display:block;position:relative;pointer-events:none}
+#begin .meteor{transform:rotate(-3deg);transition:transform .32s var(--ease)}
+#begin .impact{transition:transform .25s var(--lift)}
+#begin .roundType{position:absolute;left:105px;top:50%;width:102px;color:white;transform:translateY(-50%)}
+#begin .ribbon{transition:x var(--fold),width var(--fold),opacity .24s}
+#begin .noteTip{transition:transform var(--fold)}
+#begin :is(.air,.roundType){transition:opacity .18s .16s,transform .26s .12s var(--lift)}
+#begin :is(.star,.halo,.haloSpin,.burst,.startPlay){transform-origin:271px 58px}
+#begin .halo{transition:stroke-dasharray .17s var(--ease),stroke-dashoffset .17s var(--ease)}
+#begin .haloSpin{opacity:0}
+#begin .playEffects{position:absolute;z-index:-1;left:121px;top:13px;width:90px;height:90px;border-radius:50%;--tone:#ff7898;--outer:1}
+#begin .waves{transform:scale(.83)}
+#begin .star{transform:rotate(11deg);stroke:#fffdfd;stroke-width:0;paint-order:stroke;
+ transition:transform var(--fold),fill .26s,stroke-width .25s}
+#begin .burst{opacity:0}
+#begin .startPlay{opacity:0;transform:scale(.36) rotate(-15deg);transition:opacity .11s,transform .21s var(--ease)}
+#begin:focus-visible{outline:2.5px dashed var(--ink);outline-offset:6px}
+#begin.armed .playEffects:after{content:'';position:absolute;inset:-15px;border-radius:50%;pointer-events:auto}
+#begin.armed .meteor{transform:translateY(-3px) scale(1.46);transition:transform .34s .14s var(--lift)}
+@media (any-hover:hover){
+ #begin.armed:has(.playEffects:hover) .meteor{transform:translateY(-3px) scale(1.57)}
+}
+#begin.armed .ribbon{x:121px;width:90px}
+#begin.armed .under{opacity:0}
+#begin.armed .noteTip{transform:translateX(-105px)}
+#begin.armed :is(.air,.roundType){opacity:0;transition:opacity .115s,transform .2s var(--ease)}
+#begin.armed .roundType{transform:translate(9px,-50%) scale(.72)}
+#begin.armed .air{transform:translateX(34px)}
+/* Both circles have the same two gaps at 360 ms. Swap at that exact
+   phase and use one linear transform for every turn, including the first. */
+#begin.armed .halo{stroke-dasharray:168 12 84 0 84 12;stroke-dashoffset:84;opacity:0;
+ transition:stroke-dasharray .21s .15s var(--ease),stroke-dashoffset .21s .15s var(--ease),opacity 0s .36s}
+#begin.armed .haloSpin{opacity:1;transition:opacity 0s .36s;
+ animation:startOrbit 2.65s .36s linear infinite both}
+@keyframes startOrbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+#begin.armed .star{transform:translate(40px,-40px) rotate(98deg) scale(.76);fill:#ffcd56;stroke-width:6}
+#begin.armed .startPlay{opacity:1;transform:none;transition:opacity .14s .11s,transform .31s .11s var(--lift);
+ animation:triangleIn .63s cubic-bezier(.25,.81,.23,1)}
+@keyframes triangleIn{
+ 20%{translate:8px;scale:.68 .9;rotate:-11deg}
+ 44%{translate:-4px;scale:.58 .63;rotate:-22deg}
+ 72%{translate:2px;scale:1.19 1.12;rotate:6deg}
+}
+#begin:active .impact{transform:scale(.95);transition-duration:.072s}
+#begin.firing .impact{animation:startTap .48s var(--ease)}
+#begin.firing .dust{animation:startGlitter .58s var(--ease)}
+@keyframes startTap{0%{transform:scale(.95)}36%{transform:translateX(6px) scale(1.045,1.014)}71%{transform:translateX(-1px) scale(.996)}100%{transform:none}}
+@keyframes startGlitter{0%{opacity:0;transform:scale(.52) rotate(-15deg)}27%{opacity:1}100%{opacity:0;transform:scale(1.34) rotate(10deg)}}
+
+/* Keep the pointer target stationary even after the visible button folds up. */
+#again,#go,#toLibrary{
+ --slide:-48px;--diameter:93px;--shadow:6px;--outer:1;--tone:#ff7898;
+ --tail:linear-gradient(95deg,#ff93ae,#ffb9c8 52%,#ffe7ee);
+ --popIn:cubic-bezier(.27,1.24,.32,1);
+ background:none;box-shadow:none;transform:none!important;transition:none;touch-action:manipulation}
+#go,#toLibrary{--slide:-34px;--diameter:66px;--shadow:4px;--outer:.727}
+#toLibrary{--slide:0px;--tone:#52cfb4;--tail:linear-gradient(95deg,#74e9cf,#acf3dd 56%,#dbf9f3);width:302px;margin-left:0}
+.launch-body{display:flex;position:absolute;inset:0;align-items:center;justify-content:center;
+ transform:translateX(0);transition:transform .44s var(--ease);pointer-events:none}
+.holdBtn.launch:after{content:'';position:absolute;inset:0 0 0 -17px;border-radius:99px}
+.holdBtn.launch.armed:after{inset:-15px 0 -13px -18px}
+.launch .launch-body b{position:relative;letter-spacing:.15em;padding-left:.15em;transition:opacity .23s .18s,transform .37s .12s var(--pop);white-space:nowrap}
+#toLibrary .launch-body b{margin-left:17px}
+.launch .launch-body .head span[data-i]{display:grid;place-items:center}
+.launch .launch-body .head,.launch:hover .launch-body .head{z-index:2;left:-9px;transform:translateX(0);transition:left .45s var(--ease),transform .45s var(--ease),background .24s}
+.launch:hover .launch-body .head:before{transform:none}
+.launch.armed .launch-body{transform:translateX(var(--slide));transition:transform .48s var(--popIn)}
+.launch.armed .launch-body b{opacity:0;transform:translateX(-18px) scale(.68);transition:opacity .105s,transform .2s var(--ease)}
+.launch.armed .launch-body .head{left:50%;transform:translateX(-50%) scale(1.105);transition:left .48s var(--popIn),transform .48s var(--popIn),background .18s}
+.launch.armed .launch-body .head:before{color:var(--tone);transform:rotate(230deg);transition:transform .73s cubic-bezier(.22,.94,.26,1.13),color .3s}
+.launch.armed .launch-body .head svg{animation:playKick .49s ease-in-out}
+.launch:focus-visible{outline:none}
+.launch:focus-visible .head{box-shadow:0 0 0 6px #fff,0 0 0 16px #ffceda}
+.launch .glint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:100%;height:100%;border-radius:99px;
+ background:var(--tail);box-shadow:0 var(--shadow) 0 #f7ced7;overflow:hidden;transition:width .43s var(--popIn),opacity .21s}
+#toLibrary .glint{box-shadow:0 var(--shadow) 0 #abe7d8}
+.armed .launch-body .glint{width:var(--diameter);opacity:0;transition:width .39s cubic-bezier(.4,0,.12,1),opacity .15s .28s}
+.glint:after{content:'';position:absolute;inset:0;transform:translateX(-105%);background:linear-gradient(113deg,transparent 30%,#fffb 43%,transparent 44% 47%,#fff7 47% 50%,transparent 51%)}
+.armed .glint:after{animation:glide 1.03s ease-out}
+.collect{position:absolute;right:20px;display:flex;gap:5px}
+.collect i{border:2.5px solid var(--ink);border-radius:50%;width:9px;height:9px;transition:transform .33s var(--ease),opacity .18s .18s}
+.collect i:nth-child(2){transition-delay:.04s}.collect i:nth-child(3){transition-delay:.08s}
+.armed .collect i{transform:translateX(-99px) scale(.5);opacity:0;transition-duration:.28s}
+.waves,.waves:before,.waves:after,.flare,.flare i{position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.waves:before,.waves:after{content:'';border:4px solid var(--tone);opacity:0}
+.armed .waves:before{animation:noteWave .72s .23s var(--ease)}
+.armed .waves:after{animation:noteWave 1.45s .43s var(--ease) infinite;border-width:2px}
+.launch.armed:active .launch-body .head{transform:translateX(-50%) scale(.94);transition:transform .09s}
+.launch.armed.firing .launch-body .head{transform:translateX(-50%) scale(1.19);transition:transform .14s}
+.launch.armed.firing .waves:after{animation:tapSeal .18s ease-out}
+
+/* Retry: keep the strip clickable when the disc expands. */
+@media (any-hover:hover){
+ #again.armed:after{z-index:-1}
+ #again.armed .launch-body .head{
+  pointer-events:auto;transform:translateX(-50%) scale(1.30);
+  transition:left .48s var(--popIn),transform .38s cubic-bezier(.23,1.43,.37,1),background .18s
+ }
+ #again.armed .head:after{content:"";position:absolute;inset:-12px;border-radius:50%}
+ #again.armed .head:hover{transform:translateX(-50%) scale(1.42)}
+ #again.armed:active .head{transform:translateX(-50%) scale(1.20);transition:transform .09s}
+ #again.armed.firing .head{transform:translateX(-50%) scale(1.46);transition:transform .14s}
+ #again.armed .waves{transform:scale(.83)}
+}
+
+.flare{transform:scale(var(--outer))}
+.flare i{margin:auto;opacity:0;width:28px;height:28px;--x:-54px;--y:-55px;--hue:#ff7995;--q:1;
+ background:var(--hue);border-radius:0}
+.flare i:nth-child(-n+3){mask:var(--glint-mask)}
+.flare i:nth-child(2){--x:55px;--y:44px;--q:.77;--hue:#ffe280;animation-delay:.07s}
+.flare i:nth-child(3){--x:-79px;--y:-27px;--q:.42;--hue:var(--ink);animation-delay:.11s}
+.flare i:nth-child(n+4){width:23px;height:5px;border-radius:4px;--hue:var(--ink);--x:-78px;--y:19px;--r:-13deg}
+.flare i:nth-child(5){--y:36px;--x:-71px;--r:-27deg;--q:.82;animation-delay:.056s;--hue:#ff8ba8}
+.flare i:nth-child(6){--y:49px;--x:-61px;--r:-44deg;--q:.64;animation-delay:.09s}
+.armed .flare i{animation-name:spark;animation-timing-function:var(--ease);animation-duration:.6s;animation-fill-mode:both}
+.armed .flare i:nth-child(n+4){animation-name:ray}
+@keyframes playKick{30%{transform:translateX(6px) scale(.86)}68%{transform:translateX(-3px) scale(1.12)}}
+@keyframes confirmNod{0%,55%,100%{transform:none}28%{transform:translateX(4px)}}
+@keyframes noteWave{0%{transform:scale(1.12);opacity:0}30%{opacity:.86}100%{transform:scale(1.91);opacity:0}}
+@keyframes tapSeal{from{opacity:.85;transform:scale(1.27)}to{opacity:0;transform:scale(1.7)}}
+@keyframes glide{0%{transform:translateX(-90%)}36%,100%{transform:translateX(100%)}}
+@keyframes spark{0%{transform:scale(.1) rotate(-50deg);opacity:0}55%{opacity:1;transform:translate(calc(var(--x)*1.09),calc(var(--y)*1.09)) rotate(12deg) scale(calc(var(--q)*1.23))}100%{opacity:1;transform:translate(var(--x),var(--y)) scale(var(--q))}}
+@keyframes ray{0%{opacity:0;transform:scale(.2)}42%{opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(var(--q))}100%{opacity:0;transform:translate(calc(var(--x)*1.29),calc(var(--y)*1.35)) rotate(var(--r)) scale(.15)}}
+.reduce .flare{display:none}
+.reduce .launch.armed .launch-body{transform:translateX(calc(var(--slide) * .54))}
+
+#again{height:86px;--diameter:111px;--slide:-36px}
+#again .launch-body .head{width:111px;height:111px;left:-18px}
+#again .head svg{width:49px;height:49px;margin-left:4px}
+#again .launch-body b{margin-left:61px;letter-spacing:.16em}
+#again.armed .launch-body .head{left:50%}
+#again.armed .waves{transform:scale(.76)}
+#again .launch-body .head:before{inset:-15px}
+#again.armed .glint:after{animation:glide .85s ease-in}
+
+body:not([data-page="library"]) #libraryNav{display:none}
+#libraryNav{margin:0 14px 0 auto;gap:29px}
+#libraryNav button{font-size:20px;gap:11px;animation:enter .44s .14s var(--ease) both}
+#libraryNav button+button{animation-delay:.22s}
+#libraryNav .subIcon{width:44px;height:44px}
+#libraryNav .subIcon svg{width:23px;height:23px}
+body[data-page="library"] #tools{margin-left:0}
+#search{width:205px}
+/* The library has a separate play key below the record. */
+#album .actions{position:relative;flex:none;justify-content:center;width:100%;height:107px;margin-top:17px}
+#album .sleeve{width:287px;height:287px;flex-shrink:0;margin-bottom:18px}
+#auto{position:absolute;left:calc(50% + 93px);width:55px;height:55px}
+#auto svg{width:28px;height:28px}
+#go{width:86px;height:86px;margin-left:0;--diameter:86px;--slide:0px;--outer:.95}
+#go:after,#go.armed:after{inset:-11px}
+#go .head{position:absolute;left:50%;width:86px;height:86px;transform:translateX(-50%);transition:transform .33s var(--popIn);box-shadow:0 0 0 5px white,0 9px 18px #2b12241e}
+#go .head svg{width:39px;height:39px}
+#go .head:before{inset:-11px;transform:rotate(-13deg)}
+#go .planet-glint{position:absolute;left:0;top:-10px;width:36px;height:36px;pointer-events:none;
+ background:#ffcd56;mask:var(--glint-mask);transition:transform .53s var(--pop)}
+#go.armed .head{transform:translateX(-50%) scale(1.24);pointer-events:auto}
+#go.armed .head:before{transform:rotate(193deg)}
+#go.armed .flare i:first-child{display:none}
+#go.armed .planet-glint{transform:scale(1.16) rotate(100deg)}
+#go.armed .waves{transform:scale(.75)}
+#go.armed:active .head{transform:translateX(-50%) scale(1.04);transition:transform .09s}
+#go.armed.firing .head{transform:translateX(-50%) scale(1.32);transition:transform .12s}
+
+@media (any-hover:none){
+ #again.armed .launch-body .head{transform:translateX(-50%) scale(1.30)}
+ #again.armed.firing .head{transform:translateX(-50%) scale(1.43)}
+}
+
+/* The two gaps orbit the fixed glyph. Keep turns separate from the initial twist. */
+@keyframes orbitRing{to{rotate:1turn}}
+.launch .head:before{animation:orbitRing 2.65s linear infinite paused}
+.launch.armed .head:before{animation-play-state:running}
+.song[aria-selected=true]:before{
+ animation:popring .61s var(--ease),orbitRing 3.6s linear infinite;
+ border-left-color:#ff728f;border-right-color:#ff728f;
+ mask:conic-gradient(transparent 0 2%,black 2% 48%,transparent 48% 52%,black 52% 98%,transparent 98%)}
+.song[aria-selected=false]:is(:hover,:focus-visible):before{
+ content:'';position:absolute;box-sizing:border-box;left:3px;width:73px;height:73px;border-radius:50%;
+ border:3px solid #ff93aa;border-left-color:transparent;border-right-color:transparent;
+ animation:orbitRing 2.6s linear infinite}
+#auto svg{transform-origin:50% 73%;animation:botWake 4.1s ease-in-out infinite}
+#auto:is(:hover,:focus-visible) svg{animation:botRepeat 3.1s ease-in-out infinite}
+@keyframes botWake{0%,5%,19%,100%{transform:none}10%{transform:rotate(-14deg)}14%{transform:rotate(9deg)}17%{transform:rotate(-3deg)}}
+@keyframes botRepeat{0%,19%,100%{transform:none}6%{transform:rotate(-16deg)}12%{transform:rotate(11deg)}16%{transform:rotate(-4deg)}}
+
+/* Measure the hidden shelf once. Its visible animation clocks start on entry. */
+#library.prefetched[hidden]{display:grid!important;visibility:hidden;opacity:0;pointer-events:none}
+#library.prefetched[hidden] #album{visibility:hidden!important}
+#library.prefetched[hidden] *,#library.prefetched[hidden] *::before,#library.prefetched[hidden] *::after{animation:none!important;transition:none!important}
+#home{pointer-events:none}
+body:not([data-page=home]) #universe,body.crossing #universe{pointer-events:none}
+body:not([data-page=home]):not(.crossing) #universe{visibility:hidden}
+#album .sleeve{margin-left:-108px}
+.record{position:absolute;left:121px;top:-5.5px;width:298px;height:298px;pointer-events:none}
+.record canvas,#platter{width:100%;height:100%;display:block}
+.crossing .record{visibility:hidden}
+.crossing #homeNav,.crossing #logo{animation:none}
+.crossing #universe{will-change:transform}
+.crossing #library,.crossing #home{will-change:opacity}
+
+#home.returning #logo{animation:none}
+
+body.crossing[data-page=home] .brandName{display:inline-flex;pointer-events:none}
+body.crossing[data-page=home] #libraryNav{display:flex;pointer-events:none}
+body.crossing #tools{margin-left:0}
+body.crossing #now{pointer-events:none}
+#meter{cursor:pointer}

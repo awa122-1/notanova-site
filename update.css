@@ -1,0 +1,11 @@
+.novaUpdateRow{display:flex;justify-content:space-between;align-items:center;gap:16px}
+#checkUpdates{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 21px;border-radius:32px;color:#474453;background:#f5edf1;font-size:21px;font-weight:600;white-space:nowrap;transition:background .2s,transform .2s}
+#checkUpdates svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#checkUpdates:hover{background:#fce1ea}
+#checkUpdates:focus-visible{outline:3px solid #ed708e;outline-offset:4px}
+#checkUpdates.hasRelease{color:#a32349;background:#ffe2ec}
+#prefs.hasRelease{position:relative}
+#prefs.hasRelease:after{content:"";position:absolute;top:0;right:1px;width:13px;height:13px;background:#fc557f;border-radius:50%;border:3px solid white}
+#prompt.updatingGame #yes{display:none}
+@media (prefers-reduced-motion:no-preference){#checkUpdates.busy svg{animation:novaCheck .95s linear infinite}}
+@keyframes novaCheck{to{transform:rotate(360deg)}}

@@ -1,0 +1,282 @@
+/* Desktop menus only. Gameplay and results retain their palettes. */
+html[data-theme=citrus] { --nova-letter:#fc7829; --select:#ff9953; --wash:#fff1df; --accent-text:#ad4b0c }
+html[data-theme=surf]   { --nova-letter:#0e8db8; --select:#41c7d5; --wash:#ddf9f6; --accent-text:#00778a }
+html[data-theme=sakura] { --nova-letter:#e74075; --select:#fc86aa; --wash:#ffe6ee; --accent-text:#bd3266 }
+html[data-theme=snow]   { --nova-letter:#4275d4; --select:#87a9fa; --wash:#e7eeff; --accent-text:#355fc1 }
+
+/* Animate the actual paint values. Keep the game's independent letter, halo
+   and button timing, including the short fold into the play target. */
+@media (prefers-reduced-motion:no-preference) {
+  :is(#logo,.brandName) svg>g[stroke], #logo circle[stroke], #begin .air {
+    transition:stroke .55s var(--ease)
+  }
+  #begin .ribbon {
+    transition:x var(--fold),width var(--fold),opacity .24s,fill .55s var(--ease)
+  }
+  #eq i { transition:background-color .5s }
+  #logo, #nowText, #nowText b, #brand .roundType { transition:color .55s }
+}
+html[data-theme]:not([data-theme=sky]) body:not([data-page=results]) {
+  --ink:var(--theme-ink);
+  --pink:var(--theme-pink);
+  --soft:var(--theme-soft);
+  --mint:var(--theme-aqua);
+  --tone-light:color-mix(in srgb,var(--pink) 38%,white);
+  --tone-paper:color-mix(in srgb,var(--pink) 9%,white);
+  --tone-grey:color-mix(in srgb,var(--ink) 5%,var(--theme-bg));
+  --tone-text:color-mix(in srgb,var(--ink) 72%,white);
+  --tone-lip:color-mix(in srgb,var(--pink) 56%,white);
+  color:var(--ink);
+
+  &:is([data-page=guide],[data-page=settings],[data-page=online]) #sky::after {
+    opacity:.12;
+    background:
+      radial-gradient(ellipse 31% 50% at 21% 39%,color-mix(in srgb,currentColor 28%,var(--select)),transparent 90%),
+      radial-gradient(ellipse 43% 43% at 0 94%,var(--select),transparent 92%),
+      radial-gradient(ellipse 36% 50% at 97% -7%,var(--select),transparent 96%)
+  }
+  &:is([data-page=guide],[data-page=settings],[data-page=online]) #sky::before { opacity:1 }
+  &:not([data-page=home]):not(.crossing) {
+    --ink:#252530;
+    --tone-grey:#f5f5f8;
+    --tone-text:#626271;
+    --theme-strong:var(--accent-text);
+    --soft:var(--wash);
+    --tone-lip:color-mix(in srgb,var(--select) 65%,white);
+    --tone-paper:color-mix(in srgb,var(--select) 9%,white);
+  }
+
+  :is(#logo,.brandName) svg>g[stroke="#ff728e"] { stroke:var(--nova-letter) }
+  :is(#logo,.brandName) svg>path[fill="#252530"] { fill:var(--ink) }
+  #logo circle[stroke="#ff7590"] { stroke:var(--pink) }
+  #logo circle[stroke="#272734"] { stroke:var(--ink) }
+  #begin .ribbon { fill:var(--theme-strong) }
+  #begin .under { fill:var(--tone-light) }
+  #begin :is(.halo,.haloSpin) { stroke:var(--pink) }
+  #begin .air { stroke:var(--tone-light) }
+  #begin .star { fill:var(--tone-light) }
+  #begin.armed .star { fill:var(--theme-gold) }
+  #begin .burst use:first-child { fill:var(--pink) }
+  #begin .burst use:nth-child(2) { fill:var(--theme-gold) }
+  #begin .burst use:nth-child(3) { fill:var(--mint) }
+  #begin .playEffects { --tone:var(--pink) }
+  :is(#begin,#go,#toLibrary) .flare i:is(:first-child,:nth-child(5)) { --hue:var(--pink) }
+  :is(#begin,#go,#toLibrary) .flare i:nth-child(2) { --hue:var(--theme-gold) }
+
+  /* Footer must remain readable against waves, pale snow and petals. */
+  #nowText { color:var(--ink);text-shadow:0 0 4px white,0 0 12px white }
+  #eq i { background-color:var(--theme-strong) }
+  #now:hover>i, .mixTitle small, #mixPanel .mixTitleButton:hover,
+  :is(.isCurrent,.mixRow:hover) .mixTitleButton i { color:var(--theme-strong) }
+  #mixPanel #pauseTrack { box-shadow:0 0 0 4px white,0 0 0 6px var(--pink) }
+  #mixPanel .mixToggle[aria-pressed=true] { background:var(--theme-strong) }
+  .mixRow.isCurrent { background:linear-gradient(90deg,var(--soft),var(--theme-bg)) }
+  #mixPanel #allTracks { color:var(--theme-strong);background:var(--tone-paper) }
+  #mixPanel #allTracks:hover, #mixPanel .mixTransport button:not(#pauseTrack):hover,
+  #editQueue[aria-expanded=true], #loopOne[aria-pressed=true],
+  #mixPanel .mixRow button:not(.mixTitleButton):enabled:hover, #mixPanel #foldMix:hover {
+    color:var(--theme-strong);background:var(--soft)
+  }
+
+  #orbitBar label, #hostChoices, #orbitSort, .choiceBar, #checkUpdates { background:var(--tone-grey) }
+  #mixScroll {
+    background:linear-gradient(var(--soft),var(--soft)) center/4px 100% no-repeat
+  }
+  #mixScroll::-webkit-slider-thumb { background:var(--tone-lip) }
+  #mixScroll:is(:active,:hover,:focus-visible)::-webkit-slider-thumb { background:var(--pink) }
+
+  /* Settings and tutorial. */
+  :is(#guide,#settings) h2::after { background:var(--tone-light) }
+  #fields .row input { background:linear-gradient(to right,var(--pink) var(--pct),var(--tone-grey) var(--pct)) }
+  #fields .row button[aria-pressed=true] { background:var(--tone-light);box-shadow:0 2px 0 var(--tone-lip) }
+  #reset:hover, #orbitCount, #orbitSort button[aria-pressed=true] { color:var(--theme-strong) }
+  #checkUpdates:is(:hover,.hasRelease), #applyLevel { background:var(--soft);color:var(--theme-strong) }
+  #checkUpdates:focus-visible, .orbitAlert button:focus-visible,
+  #online :is(button,input,textarea):focus-visible { outline-color:var(--theme-strong) }
+  #prefs.hasRelease::after { background:var(--theme-strong) }
+  #toLibrary { --tone:var(--mint);--tail:linear-gradient(95deg,var(--mint),var(--soft)) }
+  #toLibrary .glint { box-shadow:0 4px 0 var(--tone-light) }
+  #curtain:not(.ending) { background:var(--tone-paper) }
+  #curtain:not(.ending) #loadingHalo { background:var(--wash) }
+  #curtain:not(.ending) #loadingRim { background:var(--pink) }
+  #loadingWord svg>g[stroke="#ff728e"] { stroke:var(--nova-letter) }
+  #loadingWord circle[fill="#ff708d"] { fill:var(--pink) }
+  #loadingWord .loadingOrbit { stroke:var(--pink) }
+
+  /* The gallery uses the same silhouette masks as launch effects. */
+  #shareChart,.cloudPrimary { background:var(--ink);box-shadow:0 5px var(--tone-lip) }
+  #shareChart svg, .cloudPrimary :is(svg,i), #online .orbitRevision svg,
+  #orbitDownload .revisionLabel svg { color:var(--tone-light) }
+  #pickChart svg, #hostChoices button[aria-pressed=true] { color:var(--theme-strong) }
+  #allowShare { accent-color:var(--theme-strong) }
+  #serverURL[readonly] { background:var(--theme-bg) }
+  #orbitBar label:focus-within { box-shadow:0 0 0 3px var(--tone-lip) }
+  #orbitNumbers span:first-child { color:var(--theme-strong);background:var(--soft) }
+  .orbitCard { border-color:var(--tone-grey) }
+  .orbitCard:is(:hover,:focus-visible), #postLevel:focus { border-color:var(--pink) }
+  .orbitRevision { box-shadow:0 3px var(--tone-lip) }
+  .orbitGlow {
+    background:radial-gradient(ellipse 36% 61% at 51% 56%,var(--soft),transparent 95%),
+      radial-gradient(ellipse 23% 36% at 77% 61%,color-mix(in srgb,var(--mint) 25%,transparent),transparent 94%)
+  }
+  .orbitPic::after,#orbitArt::before {
+    background:radial-gradient(closest-side,var(--pink) 17%,white 18% 24%,var(--tone-light) 25% 31%,var(--tone-paper) 32%)
+  }
+  .orbitPic img,#orbitArt img { background-color:var(--theme-bg) }
+  #orbitArt { background:var(--tone-paper);box-shadow:0 10px var(--tone-light),0 24px 40px #25253018 }
+  .orbitLoop,.orbitLoop.two { border-color:var(--tone-light) }
+  .orbitLoop::before,.orbitLoop::after,#orbitAlbum .orbitDust b { background:var(--pink) }
+  #orbitAlbum .orbitDust b:where(:nth-child(2),:nth-child(6)) { background:var(--mint) }
+  #orbitAlbum .orbitDust b:where(:nth-child(3),:nth-child(7)) { background:var(--theme-gold) }
+  #orbitAlbum .orbitDust b:where(:nth-child(5),:nth-child(8)) { background:var(--ink) }
+  #orbitAlbum i,#orbitAlbum .orbitDust b { clip-path:none;border-radius:0;mask:var(--glint-mask) }
+  #orbitAlbum i { color:var(--theme-gold) }
+  #orbitAlbum i:nth-last-child(2) { color:var(--pink) }
+  #orbitDownload.updateChart { box-shadow:0 7px var(--tone-lip) }
+  &:not(.reduce) #orbitDownload:enabled:is(:hover,:focus-visible) {
+    box-shadow:0 8px var(--tone-light),0 16px 22px #25253015
+  }
+  &:not(.reduce) #orbitDownload:enabled:is(:hover,:focus-visible)::before,
+  &:not(.reduce) #orbitDownload:enabled:is(:hover,:focus-visible)::after {
+    clip-path:none;mask:var(--glint-mask);background:var(--theme-gold)
+  }
+  &:not(.reduce) #orbitDownload:enabled:is(:hover,:focus-visible)::after { background:var(--pink) }
+  .cloudArt :is(ellipse,[stroke="#f0dce4"],[stroke="#ffc9d2"]) { stroke:var(--tone-light) }
+  .cloudArt :is([stroke="#ff8da7"],[stroke="#fa6787"]) { stroke:var(--pink) }
+  .cloudArt [fill="#252530"] { fill:var(--ink) }
+  .cloudArt [fill="#ff7491"] { fill:var(--pink) }
+  .cloudArt [fill="#66dfc4"] { fill:var(--mint);stroke:var(--soft) }
+  /* Online panels recreate this SVG on demand. Fill the original bounds
+     with the active ornament so newly inserted panels work immediately. */
+  .cloudArt>path:is([fill="#ffc854"],[fill="#292730"]) {
+    mask:var(--glint-mask);mask-origin:fill-box;mask-clip:fill-box
+  }
+  .cloudArt>path[fill="#ffc854"] { d:path("M80 25h66v66H80Z");fill:var(--theme-gold) }
+  .cloudArt>path[fill="#292730"] { d:path("M307 161h42v42h-42Z");fill:var(--ink) }
+
+  /* Shared confirmation and update dialog, outside the scaled game shell. */
+  #prompt {
+    background:radial-gradient(ellipse 55% 46% at 50% 0,var(--soft),transparent),white;
+    box-shadow:0 .29em var(--soft),0 1em 3.4em #25253033
+  }
+  #prompt #yes { background:var(--tone-light);--lip:var(--tone-lip) }
+  #prompt #yes:hover { background:var(--tone-lip);--lip:var(--pink) }
+  #prompt #no:hover { background:var(--tone-paper);--lip:var(--tone-light) }
+  #bedtime stop:first-child { stop-color:var(--tone-light) }
+  #bedtime stop:last-child { stop-color:var(--pink) }
+  #prompt .nightBody [stroke="#ffc7d4"] { stroke:var(--tone-light) }
+  #prompt .nightBody [fill="#ff738f"], #prompt .orbitBits use:nth-child(2) { fill:var(--pink) }
+  #prompt .orbitBits use:first-child { fill:var(--mint) }
+  #prompt .sleepTwinkle { fill:var(--theme-gold) }
+  #prompt .goodnight>ellipse { fill:var(--soft) }
+}
+
+/* Song select. The jacket can tint its own corner, but never controls the
+   foreground, medals or the contrast of the selected song. */
+html[data-theme=sky] {
+  --lib-ink:#302943; --lib-muted:#685e74; --lib-deep:#b03660; --lib-rim:#f65f87;
+  --lib-light:#ffafc1; --lib-bloom:#ffe1c7; --lib-play:#39304e;
+}
+html[data-theme=citrus] {
+  --lib-ink:#292c37; --lib-muted:#636673; --lib-deep:#ac490b; --lib-rim:#ff8236;
+  --lib-light:#ffcb99; --lib-bloom:#ffedbb; --lib-play:#ff7925;
+}
+html[data-theme=surf] {
+  --lib-ink:#153758; --lib-muted:#50667c; --lib-deep:#046580; --lib-rim:#0097ad;
+  --lib-light:#83e4df; --lib-bloom:#b9e0ff; --lib-play:#117e9d;
+}
+html[data-theme=sakura] {
+  --lib-ink:#442e4c; --lib-muted:#705e77; --lib-deep:#a23066; --lib-rim:#e15087;
+  --lib-light:#ffbadf; --lib-bloom:#c3b4ff; --lib-play:#c14379;
+}
+html[data-theme=snow] {
+  --lib-ink:#24355c; --lib-muted:#556484; --lib-deep:#3659a2; --lib-rim:#577fea;
+  --lib-light:#b1caff; --lib-bloom:#a2eef3; --lib-play:#4868c8;
+}
+html[data-theme] {
+  /* Keep the same gradient during both halves of the record transition.
+     #sky fades this layer in and out. */
+  #sky::after {
+    background:
+      radial-gradient(ellipse 34% 54% at 21% 38%,color-mix(in srgb,var(--lib-light) 84%,currentColor),transparent 94%),
+      radial-gradient(ellipse 49% 50% at 0 98%,var(--lib-bloom),transparent 91%),
+      radial-gradient(ellipse 44% 55% at 95% -12%,var(--lib-light),transparent 96%)
+  }
+  body[data-page=library] #sky::after { opacity:.38 }
+  :is(#library,#libraryNav), body[data-page=library] header {
+    --ink:var(--lib-ink); --pink:var(--lib-rim);
+    --soft:color-mix(in srgb,var(--lib-light) 40%,white);
+    --lib-hover:color-mix(in srgb,var(--lib-light) 19%,white);
+    color:var(--ink)
+  }
+  #libraryNav #explore .subIcon { color:var(--lib-deep);background:var(--soft) }
+  #bring .subIcon { background:color-mix(in srgb,var(--theme-aqua) 22%,white) }
+  #learn .subIcon { background:color-mix(in srgb,var(--theme-gold) 30%,white) }
+  #album .jacket {
+    box-shadow:0 16px 38px -11px color-mix(in srgb,var(--lib-ink) 26%,transparent),
+      0 0 0 1.5px color-mix(in srgb,var(--lib-ink) 10%,transparent)
+  }
+  #sample { background:color-mix(in srgb,var(--lib-ink) 91%,transparent) }
+  #sample:hover { background:var(--lib-deep) }
+  #album #best svg { color:var(--lib-rim);width:22px;height:22px }
+  #album #best b { color:var(--ink) }
+  #go { --tone:var(--lib-rim) }
+  #go .head {
+    background:linear-gradient(145deg,var(--lib-play),color-mix(in srgb,var(--lib-play) 72%,var(--lib-deep)));
+    box-shadow:0 0 0 5px white,0 9px 24px color-mix(in srgb,var(--lib-play) 22%,transparent)
+  }
+  #go .head::before { color:var(--lib-play) }
+  #go.armed .head::before { color:var(--lib-rim) }
+  #go .planet-glint { background:var(--theme-gold) }
+  #go:focus-visible .head { outline:3px solid var(--lib-deep);outline-offset:14px }
+  #search::placeholder { color:var(--lib-muted) }
+  #bar small, #sortMenu [data-i=songTitle] { color:var(--lib-deep) }
+  #searchBox:not(:focus-within) { background:color-mix(in srgb,var(--lib-ink) 3%,var(--lib-hover)) }
+  #searchBox:focus-within { border-color:var(--lib-deep) }
+  #sort.sorted:not(:hover,[aria-expanded=true]) { color:var(--lib-deep);background:var(--soft) }
+  #sortMenu button:hover { background:var(--lib-hover) }
+  #sortMenu button[aria-checked=true] { background:var(--soft) }
+  #sortMenu [data-i=bars] { color:color-mix(in srgb,var(--theme-aqua) 62%,var(--lib-ink)) }
+  #list:focus-visible { outline-color:var(--lib-deep) }
+  #list .song:hover { background:var(--lib-hover) }
+  #list .song[aria-selected=true] {
+    background:linear-gradient(108deg,var(--lib-light),var(--soft) 45%,color-mix(in srgb,var(--lib-bloom) 39%,white));
+    box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--lib-rim) 20%,transparent),
+      0 3px 0 color-mix(in srgb,var(--lib-rim) 13%,transparent)
+  }
+  #list .song[aria-selected=true]::before { border-color:var(--lib-rim) }
+  #list .song[aria-selected=false]:is(:hover,:focus-visible)::before { border-block-color:var(--lib-light) }
+  #list .song small, #list .rowBest, #album :is(#best,#credits,#artist) { color:var(--lib-muted) }
+  #list .song[aria-selected=true] :is(small,.rowBest) { color:color-mix(in srgb,var(--lib-ink) 70%,var(--lib-muted)) }
+  #list .song[aria-selected=false]::after { background:color-mix(in srgb,var(--lib-ink) 16%,white) }
+  #songScroll { background:linear-gradient(var(--soft),var(--soft)) center/4px 100% no-repeat }
+  #songScroll::-webkit-slider-thumb { background:color-mix(in srgb,var(--lib-rim) 65%,white) }
+  #songScroll:is(:active,:hover,:focus-visible)::-webkit-slider-thumb { background:var(--lib-rim) }
+}
+
+html[data-theme=citrus] {
+  #sky::before { background:white }
+  #sky::after {
+    background:
+      radial-gradient(ellipse 29% 45% at 22% 36%,color-mix(in srgb,#ffdfb9 85%,currentColor),transparent 95%),
+      radial-gradient(ellipse 36% 41% at 0 28%,#cbf6ec,transparent 88%),
+      radial-gradient(ellipse 42% 53% at 91% -16%,#ffe2bc,transparent 89%)
+  }
+  body[data-page=library] #sky::after { opacity:.36 }
+  #album .jacket { box-shadow:0 14px 30px -11px #32303b2b,0 0 0 1.5px #3a333911 }
+  #libraryNav #explore .subIcon { background:#fff0df }
+  #searchBox:not(:focus-within) { background:#f6f6f8 }
+  #list .song[aria-selected=true] {
+    background:linear-gradient(106deg,var(--lib-light),#ffead3 42%,#fff8e8);
+    box-shadow:inset 0 0 0 1.5px #ff9b534d,0 2px 0 #ff94491a
+  }
+  #list .rowGrade { font-size:27px;width:60px }
+  #list .rowClear { font-size:24px;width:37px }
+  #list .medal > i svg path:first-child { opacity:.35 }
+  #go .head {
+    background:linear-gradient(145deg,#ff972e,var(--lib-play) 62%,#f66820);
+    box-shadow:0 0 0 5px white,0 8px 19px #ff882a2e
+  }
+  #go .planet-glint { background:#fffaf0;border-radius:50%;mask:none }
+  #go .planet-glint::before { content:'';position:absolute;inset:2px;mask:var(--glint-mask);background:var(--theme-gold) }
+}

@@ -1,0 +1,14 @@
+/* Only the Windows host loads this stylesheet, in both menu and player. */
+@import url("./desktop.css");
+/* The same pointer and hotspot on the title, jacket selector and pause sheet. */
+@media (any-hover:hover) and (any-pointer:fine) and (forced-colors:none){
+ body[data-page]:not(:has(> #stage:not([hidden]),> #curtain:not([hidden]))) > #root:not([hidden]):not([inert]),
+ body:has(> #overlay:not([hidden])){cursor:var(--nova-idle),default}
+ #root #searchBox{cursor:text}
+ :is(#root,#overlay,#prompt) button:enabled,#root #universe,#root #meter{cursor:var(--nova-wink),pointer}
+ :is(#root,#overlay,#prompt) button:enabled:active,#root #universe:active,#root #meter:active{cursor:var(--nova-press),pointer}
+ @media (prefers-reduced-motion:no-preference){
+  body.novaBlink[data-page]:not(.reduce):not(:has(> #stage:not([hidden]),> #curtain:not([hidden]))) > #root:not([hidden]):not([inert]),
+  body.novaBlink:not(.reduced):has(> #overlay:not([hidden])){cursor:var(--nova-blink),default}
+ }
+}

@@ -1,0 +1,66 @@
+/* A small night-time counterpart to the title screen. Size against the window,
+   since native dialog elements are outside the scaled stage. */
+#prompt {
+  width:min(92vw,25em);
+  font-size:clamp(16px,min(1.42vw,2.52vh),26px);
+  padding:1.1em 2em 1.8em;
+  border-radius:2.05em;
+  text-align:center;
+  color:var(--ink);
+  background:radial-gradient(ellipse 55% 46% at 50% 0,#ffe6ef,transparent),#fffdfd;
+  border:2px solid white;
+  box-shadow:0 .29em #f4e5ec,0 1em 3.4em #33162b33;
+  max-height:93vh;
+}
+#prompt::backdrop{background:#24213245;backdrop-filter:blur(10px)}
+#prompt .goodnight{width:12.6em;height:auto;margin:0 auto .48em;pointer-events:none}
+#prompt h2{font-size:1.41em;line-height:1.45;font-weight:800;letter-spacing:.025em;padding-left:.38em}
+#prompt p{font-size:.86em;line-height:1.6;color:#74717f;margin:.41em 0 0}
+#prompt>div{justify-content:center;gap:1em;margin-top:1.38em}
+#prompt button {
+  flex:1 1 0;
+  height:2.78em;
+  font-weight:700;
+  font-size:1em;
+  letter-spacing:.09em;
+  gap:.48em;
+  border-radius:5em;
+  box-shadow:0 .18em var(--lip);
+}
+#prompt #no{background:#efeff4;--lip:#dfdfe7}
+#prompt #yes{background:#ffb1c4;--lip:#f993b0}
+#prompt #no:hover{background:#dcf8f1;--lip:#a2eadc}
+#prompt #yes:hover{background:#ff98b1;--lip:#fa789c}
+#prompt button::before{
+  content:"";width:1.05em;height:1.05em;background:currentColor;
+  mask:var(--sign) center / contain no-repeat;
+  transition:transform .35s var(--pop)
+}
+#prompt #no{--sign:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 4 3.5 9.5 9 15M4 9.5h10a5.5 5.5 0 1 1 0 11h-3' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+#prompt #yes{--sign:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5m0-9h11m-5-5 5 5-5 5' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+#prompt #no:hover::before{transform:translateX(-.11em) rotate(-12deg)}
+#prompt #yes:hover::before{transform:translateX(.11em)}
+#prompt button:focus-visible{box-shadow:0 .18em var(--lip);outline:2px solid var(--ink);outline-offset:5px}
+#prompt .nightBody{transition:transform .42s var(--pop)}
+#prompt .goodnightFace path{transition:opacity .16s}
+#prompt .awakeEyes,#prompt:has(#no:hover) .sleepyEyes{opacity:0}
+#prompt:has(#no:hover) .awakeEyes{opacity:1}
+#prompt:has(#no:hover) .nightBody{transform:translate(-5px,-4px) rotate(-8deg)}
+#prompt:has(#yes:hover) .nightBody{transform:translate(5px,3px) rotate(11deg)}
+body:not(.reduce) #prompt[open] .nightOrbit{transform-origin:135px 58px;animation:nightPop .52s var(--ease) both,nightFloat 3.6s .52s ease-in-out infinite}
+body:not(.reduce) #prompt[open] .sleepTwinkle{animation:nightSpark 3.6s .26s ease-in-out infinite}
+body:not(.reduce) #prompt[open] .orbitBits{transform-origin:135px 58px;animation:starsOpen .54s .06s var(--ease) both}
+body:not(.reduce) #prompt[open]::backdrop{animation:veilIn .23s ease-out both}
+@keyframes nightPop{
+  0%{transform:translateY(12px) rotate(-12deg) scale(.68);opacity:0}
+  52%{transform:translateY(-4px) rotate(3deg) scale(1.045);opacity:1}
+  78%{transform:translateY(1px) rotate(-1deg) scale(.99)}
+  100%{transform:none;opacity:1}
+}
+@keyframes nightFloat{50%{transform:translateY(-4px) rotate(-3deg)}}
+@keyframes nightSpark{0%,20%,100%{transform:scale(1)}9%{transform:rotate(18deg) scale(1.23)}}
+@keyframes starsOpen{from{opacity:0;transform:scale(.62) rotate(9deg)}to{opacity:1;transform:none}}
+@keyframes veilIn{from{opacity:0}to{opacity:1}}
+@media(max-height:430px){#prompt .goodnight{width:8em}#prompt{padding-block:.65em 1.1em}#prompt>div{margin-top:.8em}}
+@media(max-width:420px){#prompt{padding-inline:1.2em}}
+@media(prefers-reduced-motion:reduce){#prompt[open] *,#prompt[open]::backdrop{animation:none!important;transition:none!important}}
